@@ -60,6 +60,12 @@
       ]
     },
     {
+      "group": "Integrations",
+      "pages": [
+        "mcp-server"
+      ]
+    },
+    {
       "group": "API Documentation",
       "pages": [
         "api-reference/introduction"
@@ -91,6 +97,25 @@
         "api-reference/endpoint/upload_video",
         "api-reference/endpoint/generate_video",
         "api-reference/endpoint/get_video_job"
+      ]
+    },
+    {
+      "group": "Music and Sound Effect Generation",
+      "pages": [
+        "api-reference/endpoint/list_music_models",
+        "api-reference/endpoint/generate_music",
+        "api-reference/endpoint/get_music_job",
+        "api-reference/endpoint/generate_sound_effect",
+        "api-reference/endpoint/get_sound_effect_job"
+      ]
+    },
+    {
+      "group": "Voice and Music Library",
+      "pages": [
+        "api-reference/endpoint/search_voices",
+        "api-reference/endpoint/list_voice_filters",
+        "api-reference/endpoint/search_music",
+        "api-reference/endpoint/list_music_filters"
       ]
     }
   ],

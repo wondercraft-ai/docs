@@ -1,0 +1,132 @@
+---
+title: "Connect AI assistants with the Wondercraft MCP server"
+sidebarTitle: "MCP server"
+description: "Connect Claude, ChatGPT, the OpenAI API or another MCP app to Wondercraft, then create podcasts, music, images and videos by asking your assistant."
+keywords: ["MCP", "Model Context Protocol", "Claude", "ChatGPT", "connector", "AI assistant"]
+---
+
+The Wondercraft MCP server connects Wondercraft to ChatGPT, the OpenAI API, Claude or any other app that supports the Model Context Protocol (MCP). Your AI assistant can then create podcasts, two-host conversations, music, sound effects, images and videos in your Wondercraft account, just by asking. This page shows how to connect each app, what you can ask for, and how credits and approvals work.
+
+<Info>
+  **Server URL:** `https://mcp.wondercraft.ai/mcp`
+</Info>
+
+## Before you start
+
+- **A paid Wondercraft plan.** The MCP server uses the Wondercraft API, which is included in paid plans.
+- **A Wondercraft API key.** In Wondercraft, click the workspace selector (top left), then **Workspace Settings → API keys**, and create a key. Keep it private: anyone with it can use your workspace and its credits. See [Authentication](/api-reference/introduction#authentication).
+- **Credits.** Generating audio, music, sound effects, images and video uses your workspace's credits, the same as in the app. Looking things up (models, voices, music, job status) is free.
+
+## Connect your app
+
+<Tabs>
+  <Tab title="Claude">
+    These steps work in claude.ai and Claude Desktop.
+
+    <Steps>
+      <Step title="Add a custom connector">
+        Open **Settings → Connectors** and choose **Add custom connector**.
+      </Step>
+      <Step title="Enter the server URL">
+        Name it `Wondercraft` and enter the URL `https://mcp.wondercraft.ai/mcp`.
+      </Step>
+      <Step title="Sign in with your API key">
+        Click **Connect**. A Wondercraft page opens. Paste your API key and click **Connect**.
+      </Step>
+    </Steps>
+
+    Custom connectors depend on your Claude plan. On a team or enterprise plan, an owner may need to add the connector first.
+  </Tab>
+  <Tab title="ChatGPT">
+    <Steps>
+      <Step title="Turn on developer mode">
+        In ChatGPT web, enable **Developer mode** under **Settings → Apps → Advanced settings**.
+      </Step>
+      <Step title="Create the app">
+        Go to **Settings → Apps → Create**. Workspace admins can also use **Workspace settings → Apps → Create**. Name the app `Wondercraft`, enter `https://mcp.wondercraft.ai/mcp`, and select **OAuth**.
+      </Step>
+      <Step title="Sign in and scan the tools">
+        Click **Scan Tools**. When the Wondercraft sign-in page opens, paste your Wondercraft API key and click **Connect**. Once the scan finishes, click **Create**.
+      </Step>
+    </Steps>
+
+    Full MCP access, including generation tools, requires an eligible ChatGPT Business, Enterprise, or Edu workspace and the appropriate permissions. See [OpenAI's ChatGPT MCP setup guide](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-apps-in-chatgpt-beta).
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http wondercraft https://mcp.wondercraft.ai/mcp --header "X-API-KEY: YOUR_API_KEY"
+    ```
+
+    Or leave out `--header`, then run `/mcp` inside Claude Code and sign in through the browser.
+  </Tab>
+  <Tab title="OpenAI Responses API">
+    Add this MCP tool to the `tools` array in your Responses API request. Replace `YOUR_WONDERCRAFT_API_KEY` with your Wondercraft key from your application's secret store. Use your OpenAI API key to authenticate the Responses API request itself.
+
+    ```json
+    {
+      "type": "mcp",
+      "server_label": "wondercraft",
+      "server_url": "https://mcp.wondercraft.ai/mcp",
+      "headers": { "X-API-KEY": "YOUR_WONDERCRAFT_API_KEY" },
+      "require_approval": "always"
+    }
+    ```
+
+    Send the MCP credentials with each request. If the response includes an `mcp_approval_request`, review the tool call and answer it with an `mcp_approval_response`. See the [OpenAI Responses API MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+  </Tab>
+  <Tab title="Other apps">
+    The server uses MCP's Streamable HTTP transport. Send your key in an `X-API-KEY` header or as `Authorization: Bearer YOUR_API_KEY`, or let the app sign in with OAuth. For an app that only runs local (stdio) servers, use `mcp-remote`:
+
+    ```json
+    {
+      "mcpServers": {
+        "wondercraft": {
+          "command": "npx",
+          "args": ["-y", "mcp-remote", "https://mcp.wondercraft.ai/mcp", "--header", "X-API-KEY:${WONDERCRAFT_API_KEY}"],
+          "env": { "WONDERCRAFT_API_KEY": "YOUR_API_KEY" }
+        }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## What you can ask for
+
+| Area | Tools | Try asking |
+|---|---|---|
+| Account | `verify_api_key`, `list_podcasts`, `set_price_confirmation` | "Is my Wondercraft connection working?" or "Approve all spending from now on." |
+| Podcasts and audio | `create_podcast`, `create_podcast_from_script`, `get_podcast_job` | "Make a 3-minute podcast episode about the history of coffee." |
+| Two-host conversations | `create_convo_podcast`, `create_convo_podcast_from_script` | "Turn this article into a lively two-host conversation," followed by a link |
+| Images | `list_image_models`, `upload_image`, `generate_image`, `get_image_job` | "Generate a 16:9 cover image of a cozy podcast studio at night." |
+| Videos | `list_video_models`, `upload_video`, `generate_video`, `get_video_job` | "Animate this image into a 5-second clip," followed by an image URL |
+| Your own files | `create_upload_link`, `get_upload` | "Turn this photo of my bagel into a watercolor," with the photo attached |
+| Voices and music | `search_voices`, `list_voice_filters`, `search_music`, `list_music_filters` | "Find a warm British narrator voice." |
+| Music and sound effects | `list_music_models`, `generate_music`, `get_music_job`, `generate_sound_effect`, `get_sound_effect_job` | "Make a 30-second upbeat intro jingle and put it under my podcast." |
+
+**Two-host conversations** are voiced with Gemini 3.8 Flash TTS by default. Ask for ElevenLabs V3, V4 or V4 Turbo to have ElevenLabs voice the whole conversation instead; it sounds best with ElevenLabs voices. Delivery instructions, such as "the second host is sarcastic and laughs a lot", work with every model.
+
+**Music** uses the same models as the app: Stable Audio 2.5 by default, or ElevenLabs, Lyria 3 Clip or Lyria 3.5 (ask for one by name; the last three can sing lyrics). Tracks run 10 seconds to 5 minutes and are charged per minute of music. A generated track can be used as background music for a podcast. **Sound effects** run 1 to 10 seconds and cost a flat price each.
+
+## How it works
+
+- **You approve what you pay for.** Before anything that uses credits, the assistant tells you what it will make and the price, and waits for your yes. To stop being asked, say "approve all": this applies to your API key in every chat until you say "ask me before spending again".
+- **Jobs take time.** Creating something returns a job ID straight away. The assistant then checks the job until it's ready. Images take seconds; audio and video take a few minutes.
+- **Download links expire after 24 hours.** Ask the assistant to check the job again for a fresh link.
+- **Using your own images and videos.** Attach the file or say where it is, and the assistant gives you a one-time upload link: open it, choose the file and tell the assistant when it's done. Images can be PNG, JPEG or WebP up to 20 MB; videos MP4 or MOV up to 100 MB and 60 seconds. Each link takes one file and works for 30 minutes. You can also give the assistant a public `https://` link to the file instead.
+- **Your workspace.** Everything is created in your personal teamspace of the workspace your API key belongs to.
+
+## Troubleshooting
+
+| Message | What to do |
+|---|---|
+| "API key is missing or invalid" | Check the key, or create a new one in **Workspace Settings → API keys**. |
+| "Not enough credits, or this feature or model is not included in the plan" | Top up credits or upgrade, or choose a different model. |
+| "requires an active subscription" or "API access is disabled" | The workspace needs an active paid plan with API access. Contact your workspace admin. |
+| "Too many podcast jobs are running at once" | Wait for a running audio job to finish, then try again. |
+| "source_url must be a public https:// URL" | Ask the assistant for an upload link instead. |
+| "This upload link has expired" | Links work once, for 30 minutes. Ask the assistant for a new one. |
+
+## Privacy and disconnecting
+
+The connection can do anything your API key can, including spending your workspace's credits. When you connect through the Wondercraft sign-in page, your key is stored encrypted and used only to call Wondercraft on your behalf. To disconnect every app using a key, delete it under **Workspace Settings → API keys**. You can also remove the connector in your app.
