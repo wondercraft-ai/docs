@@ -629,6 +629,373 @@
           }
         ]
       }
+    },
+    "/music/search": {
+      "post": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "List music",
+        "description": "Search and list available music with pagination support",
+        "operationId": "list_songs_music_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListMusicRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMusicResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/music/filters": {
+      "post": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "List music filters",
+        "description": "List available music filters derived from the user's music library",
+        "operationId": "list_song_filters_music_filters_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMusicFiltersResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/music/models": {
+      "get": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "List music models",
+        "description": "Lists the music generation models available through the API, with the credits each one charges\nper minute of music. Requires a valid `X-API-KEY` header.",
+        "operationId": "list_music_models_music_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMusicModelsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/music": {
+      "post": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "Generate music",
+        "description": "Starts a background job that generates a music track from a prompt. The response contains a\n`job_id` to poll with `GET /music/{job_id}`, and the credits the job is expected to cost: the\nmodel's per-minute price times the requested length (180 seconds\nwhen `duration_seconds` is omitted). The job is charged for the length actually generated.\nThe finished track's `music_id` works as background music in the podcast endpoints.\nRequires a valid `X-API-KEY` header.\n\nThrows:\n- 400 if the model is unknown, or `duration_seconds` is sent for a fixed-length model\n- 402 if the workspace does not have enough credits, or the model is not available on its plan\n- 422 if the request body is invalid",
+        "operationId": "generate_music_music_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateMusicApiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateMusicJobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/music/{job_id}": {
+      "get": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "Get music job status and result",
+        "description": "Gets the status of a music generation job, with the track once it has succeeded.\nRequires a valid `X-API-KEY` header.\n\nThe download link expires after 24 hours. Call this endpoint again for a fresh link instead of\nregenerating the track.\n\nThrows:\n- 404 if the job does not exist or was not created with this API key's user",
+        "operationId": "get_music_job_music__job_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicJobStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/voice/search": {
+      "post": {
+        "tags": [
+          "Voice"
+        ],
+        "summary": "List voices",
+        "description": "Search and list available voices with pagination support",
+        "operationId": "list_voices_voice_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListVoicesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListVoicesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/voice/filters": {
+      "post": {
+        "tags": [
+          "Voice"
+        ],
+        "summary": "List voice filters",
+        "description": "Retrieve available filters for the voice library based on query context",
+        "operationId": "list_voice_filters_voice_filters_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListVoiceFiltersResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/sound-effect": {
+      "post": {
+        "tags": [
+          "Sound effects"
+        ],
+        "summary": "Generate a sound effect",
+        "description": "Starts a background job that generates a sound effect from a prompt. The response contains a\n`job_id` to poll with `GET /sound-effect/{job_id}`, and the credits the job will be charged.\nRequires a valid `X-API-KEY` header.\n\nThrows:\n- 402 if the workspace does not have enough credits\n- 422 if the request body is invalid",
+        "operationId": "generate_sound_effect_sound_effect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateSoundEffectApiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSoundEffectJobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/sound-effect/{job_id}": {
+      "get": {
+        "tags": [
+          "Sound effects"
+        ],
+        "summary": "Get sound effect job status and result",
+        "description": "Gets the status of a sound effect generation job, with a download link once it has succeeded.\nRequires a valid `X-API-KEY` header.\n\nThe link expires after 24 hours. Call this endpoint again for a fresh link instead of\nregenerating the sound.\n\nThrows:\n- 404 if the job does not exist or was not created with this API key's user",
+        "operationId": "get_sound_effect_job_sound_effect__job_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoundEffectJobStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1828,6 +2195,875 @@
           "status"
         ],
         "title": "VideoJobStatusResponse"
+      },
+      "ApiMusicModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Model ID to pass as `model_id` when generating"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Display name of the model"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What the model is good at"
+          },
+          "credits_per_minute": {
+            "type": "number",
+            "title": "Credits Per Minute",
+            "description": "Credits charged per minute of generated music"
+          },
+          "supports_lyrics": {
+            "type": "boolean",
+            "title": "Supports Lyrics",
+            "description": "Whether the model can sing lyrics described in the prompt"
+          },
+          "fixed_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Duration Seconds",
+            "description": "Set when the model always renders this length; send no `duration_seconds` for it"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default",
+            "description": "Whether this model is used when the request sends no `model_id`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "credits_per_minute",
+          "supports_lyrics",
+          "is_default"
+        ],
+        "title": "ApiMusicModel"
+      },
+      "CreateMusicJobResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id",
+            "description": "Poll `GET /music/{job_id}` with this ID"
+          },
+          "estimated_credits": {
+            "type": "number",
+            "title": "Estimated Credits",
+            "description": "Expected credits; the job is charged for the length actually generated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "estimated_credits"
+        ],
+        "title": "CreateMusicJobResponse"
+      },
+      "CreateSoundEffectJobResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id",
+            "description": "Poll `GET /sound-effect/{job_id}` with this ID"
+          },
+          "estimated_credits": {
+            "type": "number",
+            "title": "Estimated Credits",
+            "description": "Credits this job will be charged once the sound is ready"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "estimated_credits"
+        ],
+        "title": "CreateSoundEffectJobResponse"
+      },
+      "GenerateMusicApiRequest": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "description": "Genre, mood, instruments, tempo, and lyrics if any"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "A model `id` from `GET /music/models`. Omit it for the default model."
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 300.0,
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds",
+            "description": "Length of the track (10-300 seconds). Omit it to let the model choose; the estimate then assumes 180 seconds."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "title": "GenerateMusicApiRequest"
+      },
+      "GenerateSoundEffectApiRequest": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Prompt",
+            "description": "The sound to generate, e.g. 'heavy wooden door creaking open'"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds",
+            "description": "Length of the sound (1-10 seconds). Omit it to let the model choose."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "title": "GenerateSoundEffectApiRequest"
+      },
+      "ListMusicFiltersResponse": {
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/WondercraftAPIMusicFilterKey"
+            },
+            "type": "object",
+            "title": "Filters",
+            "description": "Dictionary of music filters, where the key is the filter key and the value is a list of filter values."
+          }
+        },
+        "type": "object",
+        "title": "ListMusicFiltersResponse",
+        "description": "Response model containing available music filters"
+      },
+      "ListMusicModelsResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ApiMusicModel"
+            },
+            "type": "array",
+            "title": "Models",
+            "description": "Music models available through the API"
+          }
+        },
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "title": "ListMusicModelsResponse"
+      },
+      "ListMusicRequest": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Text search query for music titles and metadata"
+          },
+          "filters": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/WondercraftAPIMusicFilterKey"
+            },
+            "type": "object",
+            "title": "Filters",
+            "description": "Dictionary of music filters, where the key is the filter key and the value is a list of filter values."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Number of results to return (1-100)",
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset",
+            "description": "Number of results to skip for pagination",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ListMusicRequest",
+        "description": "Request model for listing music via API"
+      },
+      "ListMusicResponse": {
+        "properties": {
+          "music": {
+            "items": {
+              "$ref": "#/components/schemas/WondercraftAPIMusic"
+            },
+            "type": "array",
+            "title": "Music",
+            "description": "Array of music objects"
+          },
+          "has_more_results": {
+            "type": "boolean",
+            "title": "Has More Results",
+            "description": "Whether there are more results available for pagination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "music",
+          "has_more_results"
+        ],
+        "title": "ListMusicResponse",
+        "description": "Response model for listing music via API"
+      },
+      "ListVoiceFiltersResponse": {
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/WondercraftAPIVoiceFilterKey"
+            },
+            "type": "object",
+            "title": "Filters",
+            "description": "Dictionary of voice filters, where the key is the filter key and the value is a list of filter values."
+          }
+        },
+        "type": "object",
+        "title": "ListVoiceFiltersResponse",
+        "description": "Response model for available voice filters"
+      },
+      "ListVoicesRequest": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Text search query for voice names and metadata"
+          },
+          "filters": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/WondercraftAPIVoiceFilterKey"
+            },
+            "type": "object",
+            "title": "Filters",
+            "description": "Dictionary of voice filters, where the key is the filter key and the value is a list of filter values."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Number of results to return (1-100)",
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset",
+            "description": "Number of results to skip for pagination",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ListVoicesRequest",
+        "description": "Request model for listing voices via API"
+      },
+      "ListVoicesResponse": {
+        "properties": {
+          "voices": {
+            "items": {
+              "$ref": "#/components/schemas/WondercraftVoice"
+            },
+            "type": "array",
+            "title": "Voices",
+            "description": "Array of voice objects"
+          },
+          "has_more_results": {
+            "type": "boolean",
+            "title": "Has More Results",
+            "description": "Whether there are more results available for pagination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "voices",
+          "has_more_results"
+        ],
+        "title": "ListVoicesResponse",
+        "description": "Response model for listing voices via API"
+      },
+      "MusicJobStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id",
+            "description": "The job ID"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApiJobStatus",
+            "description": "queued, processing, succeeded or failed"
+          },
+          "music_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Id",
+            "description": "Once succeeded: pass as `music_spec.music_id` to use the track as podcast background music"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Download URL, valid for 24 hours; poll the job again for a fresh one"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Generated track title"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms",
+            "description": "Track length in milliseconds"
+          },
+          "lyrics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lyrics",
+            "description": "Sung lyrics, one line per item, if any"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Why the job failed, when status is failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "MusicJobStatusResponse"
+      },
+      "SoundEffectJobStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id",
+            "description": "The job ID"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApiJobStatus",
+            "description": "queued, processing, succeeded or failed"
+          },
+          "sound_effect_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sound Effect Id",
+            "description": "ID of the generated sound effect, once succeeded"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Download URL, valid for 24 hours; poll the job again for a fresh one"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms",
+            "description": "Sound length in milliseconds"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Why the job failed, when status is failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "SoundEffectJobStatusResponse"
+      },
+      "WondercraftAPIMusic": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Unique music identifier"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Music title"
+          },
+          "artist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist",
+            "description": "Music artist"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms",
+            "description": "Music duration in milliseconds"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Url",
+            "description": "URL to download or stream the music audio"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url",
+            "description": "URL to the music's cover image/thumbnail"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres",
+            "description": "Music genre"
+          },
+          "moods": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moods",
+            "description": "Music mood"
+          },
+          "use_cases": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use Cases",
+            "description": "Intended use case for the music"
+          },
+          "instruments": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instruments",
+            "description": "Intended audience for the music"
+          },
+          "rhythms": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rhythms",
+            "description": "Rhythm of the music"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "artist",
+          "duration_ms",
+          "audio_url",
+          "image_url",
+          "genres",
+          "moods",
+          "use_cases",
+          "instruments",
+          "rhythms"
+        ],
+        "title": "WondercraftAPIMusic",
+        "description": "Simplified music model for API responses"
+      },
+      "WondercraftAPIMusicFilterKey": {
+        "type": "string",
+        "enum": [
+          "instrument",
+          "rhythm",
+          "use_case",
+          "mood",
+          "genre"
+        ],
+        "title": "WondercraftAPIMusicFilterKey"
+      },
+      "WondercraftAPIVoiceFilterKey": {
+        "type": "string",
+        "enum": [
+          "language",
+          "accents",
+          "gender",
+          "use_case",
+          "characteristics",
+          "age",
+          "tts_engine"
+        ],
+        "title": "WondercraftAPIVoiceFilterKey"
+      },
+      "WondercraftVoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Unique voice identifier"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Voice name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Voice description"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language",
+            "description": "Voice language code (e.g., 'en', 'es')"
+          },
+          "accents": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accents",
+            "description": "Voice accent"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender",
+            "description": "Voice gender"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age",
+            "description": "Voice age range"
+          },
+          "characteristics": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Characteristics",
+            "description": "Voice characteristics (e.g., 'warm', 'authoritative')"
+          },
+          "use_cases": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use Cases",
+            "description": "Recommended use cases for this voice"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Url",
+            "description": "URL to sample audio of the voice"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url",
+            "description": "URL to the voice's profile image/thumbnail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "language",
+          "accents",
+          "gender",
+          "age",
+          "characteristics",
+          "use_cases",
+          "audio_url",
+          "image_url"
+        ],
+        "title": "WondercraftVoice",
+        "description": "Simplified voice model for API responses"
       }
     },
     "securitySchemes": {
