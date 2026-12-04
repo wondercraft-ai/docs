@@ -901,13 +901,40 @@
         ]
       }
     },
+    "/sound-effect/models": {
+      "get": {
+        "tags": [
+          "Sound effects"
+        ],
+        "summary": "List sound effect models",
+        "description": "Lists the sound effect models available through the API, with the flat credits each one charges\nper sound. Requires a valid `X-API-KEY` header.",
+        "operationId": "list_sound_effect_models_sound_effect_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSoundEffectModelsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/sound-effect": {
       "post": {
         "tags": [
           "Sound effects"
         ],
         "summary": "Generate a sound effect",
-        "description": "Starts a background job that generates a sound effect from a prompt. The response contains a\n`job_id` to poll with `GET /sound-effect/{job_id}`, and the credits the job will be charged.\nRequires a valid `X-API-KEY` header.\n\nThrows:\n- 402 if the workspace does not have enough credits\n- 422 if the request body is invalid",
+        "description": "Starts a background job that generates a sound effect from a prompt. The response contains a\n`job_id` to poll with `GET /sound-effect/{job_id}`, and the credits the job will be charged.\nEach model charges a flat price per sound; see `GET /sound-effect/models`.\nRequires a valid `X-API-KEY` header.\n\nThrows:\n- 400 if the model is unknown\n- 402 if the workspace does not have enough credits\n- 422 if the request body is invalid",
         "operationId": "generate_sound_effect_sound_effect_post",
         "requestBody": {
           "content": {
@@ -2213,10 +2240,33 @@
             "title": "Description",
             "description": "What the model is good at"
           },
+          "billing_unit": {
+            "$ref": "#/components/schemas/MusicBillingUnit",
+            "description": "How a track is charged: `second` prorates `credits_per_minute` on the track's length, `started_minute` charges every started minute in full, and `generation` charges a flat `credits_per_generation`"
+          },
           "credits_per_minute": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Credits Per Minute",
-            "description": "Credits charged per minute of generated music"
+            "description": "Credits per minute of music, for `second` and `started_minute` billing; null otherwise"
+          },
+          "credits_per_generation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits Per Generation",
+            "description": "Flat credits per track whatever its length, for `generation` billing; null otherwise"
           },
           "supports_lyrics": {
             "type": "boolean",
@@ -2246,7 +2296,9 @@
           "id",
           "title",
           "description",
+          "billing_unit",
           "credits_per_minute",
+          "credits_per_generation",
           "supports_lyrics",
           "is_default"
         ],
@@ -2358,6 +2410,18 @@
             ],
             "title": "Duration Seconds",
             "description": "Length of the sound (1-10 seconds). Omit it to let the model choose."
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "A model ID from `GET /sound-effect/models`. Omit it to use the default model."
           }
         },
         "additionalProperties": false,
@@ -2569,6 +2633,16 @@
         ],
         "title": "ListVoicesResponse",
         "description": "Response model for listing voices via API"
+      },
+      "MusicBillingUnit": {
+        "type": "string",
+        "enum": [
+          "second",
+          "started_minute",
+          "generation"
+        ],
+        "title": "MusicBillingUnit",
+        "description": "How a music model charges for a track."
       },
       "MusicJobStatusResponse": {
         "properties": {
@@ -3064,6 +3138,61 @@
         ],
         "title": "WondercraftVoice",
         "description": "Simplified voice model for API responses"
+      },
+      "ApiSoundEffectModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Model ID to pass as `model_id` when generating"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Display name of the model"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What the model is good at"
+          },
+          "credits_per_sound": {
+            "type": "number",
+            "title": "Credits Per Sound",
+            "description": "Flat credits charged per generated sound"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default",
+            "description": "Whether this model is used when the request sends no `model_id`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "credits_per_sound",
+          "is_default"
+        ],
+        "title": "ApiSoundEffectModel"
+      },
+      "ListSoundEffectModelsResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ApiSoundEffectModel"
+            },
+            "type": "array",
+            "title": "Models",
+            "description": "Sound effect models available through the API"
+          }
+        },
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "title": "ListSoundEffectModelsResponse"
       }
     },
     "securitySchemes": {

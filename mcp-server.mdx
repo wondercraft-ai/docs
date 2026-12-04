@@ -102,13 +102,13 @@ The Wondercraft MCP server connects Wondercraft to ChatGPT, the OpenAI API, Clau
 | Videos | `list_video_models`, `upload_video`, `generate_video`, `get_video_job` | "Animate this image into a 5-second clip," followed by an image URL |
 | Your own files | `create_upload_link`, `get_upload` | "Turn this photo into a watercolor," with the photo attached |
 | Voices and music | `search_voices`, `list_voice_filters`, `search_music`, `list_music_filters` | "Find a warm British narrator voice." |
-| Music and sound effects | `list_music_models`, `generate_music`, `get_music_job`, `generate_sound_effect`, `get_sound_effect_job` | "Make a 30-second upbeat intro jingle and put it under my podcast." |
+| Music and sound effects | `list_music_models`, `generate_music`, `get_music_job`, `list_sound_effect_models`, `generate_sound_effect`, `get_sound_effect_job` | "Make a 30-second upbeat intro jingle and put it under my podcast." |
 
 **Two-host conversations** are voiced with Gemini 3.8 Flash TTS by default. Ask for ElevenLabs V3, V4 or V4 Turbo to have ElevenLabs voice the whole conversation instead; it sounds best with ElevenLabs voices. Delivery instructions, such as "the second host is sarcastic and laughs a lot", work with every model.
 
-**Music** uses the same models as the app: Stable Audio 2.5 by default, or ElevenLabs, Lyria 3 Clip or Lyria 3.5 (ask for one by name; the last three can sing lyrics). Tracks run 10 seconds to 5 minutes and are charged per minute of music. A generated track can be used as background music for a podcast. 
+**Music** uses the same models as the app: Stable Audio 3 by default, or Seed Audio 1.5 (the best), Lyria 3.5, Lyria 3 Clip, MiniMax Music 3 or ElevenLabs (ask for one by name; all but Stable Audio can sing). MiniMax Music 3 writes lyrics from your description, or sings the ones you include. Tracks run 10 seconds to 5 minutes. Stable Audio 3 and Lyria charge a flat price per track, ElevenLabs charges every started minute in full, and MiniMax Music 3 and Seed Audio 1.5 charge by the second. A generated track can be used as background music for a podcast. 
 
-**Sound effects** run 1 to 10 seconds and cost a flat price each.
+**Sound effects** run 1 to 10 seconds and cost a flat price each, set by the model: Stable Audio 3 by default, or ElevenLabs, Sonilo 1.1 or CassetteAI (the cheapest).
 
 ## How it works
 

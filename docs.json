@@ -74,6 +74,7 @@
               "api-reference/endpoint/list_music_models",
               "api-reference/endpoint/generate_music",
               "api-reference/endpoint/get_music_job",
+              "api-reference/endpoint/list_sound_effect_models",
               "api-reference/endpoint/generate_sound_effect",
               "api-reference/endpoint/get_sound_effect_job"
             ]
