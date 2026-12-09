@@ -1114,6 +1114,18 @@
             "title": "Max Source Video Seconds",
             "description": "Longest `source_video_id` the model accepts, or null when it takes no video"
           },
+          "source_video_compressed_above_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Video Compressed Above Bytes",
+            "description": "Source videos larger than this are compressed (lower resolution and bitrate) before generation, which can lose fine detail; null when the model takes no video"
+          },
           "credits_by_resolution": {
             "additionalProperties": {
               "type": "number"
@@ -1557,7 +1569,7 @@
               }
             ],
             "title": "Source Video Id",
-            "description": "A video from `POST /video/upload` or a video job, to generate from (models with `supports_source_video`). Refer to it as `@Video 1`; `reference_image_ids` are then extra references from `@Image 1`."
+            "description": "A video from `POST /video/upload` or a video job, to generate from (models with `supports_source_video`), up to the model's `max_source_video_seconds`. A video larger than `source_video_compressed_above_bytes` is compressed first. Refer to it as `@Video 1`; `reference_image_ids` are then extra references from `@Image 1`."
           }
         },
         "additionalProperties": false,
