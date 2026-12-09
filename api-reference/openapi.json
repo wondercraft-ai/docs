@@ -322,7 +322,7 @@
           "Images"
         ],
         "summary": "Generate images",
-        "description": "Starts a background job that generates images from a prompt, optionally editing or combining\nreference images. The response contains a `job_id` to poll with `GET /image/{job_id}`, and the\ncredits the job will be charged. Requires a valid `X-API-KEY` header.\n\nThrows:\n- 400 if the model, resolution or aspect ratio is not supported, the model does not accept\n  reference images, or the prompt references images the request does not carry\n- 402 if the workspace does not have enough credits, or the model is not available on its plan\n- 404 if a reference image does not exist or is not accessible\n- 422 if the request body is invalid",
+        "description": "Starts a background job that generates images from a prompt, optionally editing or combining\nreference images, or working from a source video on models with `supports_source_video`. The\nresponse contains a `job_id` to poll with `GET /image/{job_id}`, and the credits the job will be\ncharged. Requires a valid `X-API-KEY` header.\n\nThrows:\n- 400 if the model, resolution or aspect ratio is not supported, the model does not accept\n  reference images or a source video, the source video is longer than the model allows, or the\n  prompt references images or videos the request does not carry\n- 402 if the workspace does not have enough credits, or the model is not available on its plan\n- 404 if a reference image or the source video does not exist or is not accessible\n- 422 if the request body is invalid",
         "operationId": "generate_image_image_post",
         "requestBody": {
           "content": {
@@ -1096,6 +1096,24 @@
             "title": "Max Reference Images",
             "description": "Maximum number of reference images, or null when the model sets no limit"
           },
+          "supports_source_video": {
+            "type": "boolean",
+            "title": "Supports Source Video",
+            "description": "Whether `source_video_id` can be sent",
+            "default": false
+          },
+          "max_source_video_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Source Video Seconds",
+            "description": "Longest `source_video_id` the model accepts, or null when it takes no video"
+          },
           "credits_by_resolution": {
             "additionalProperties": {
               "type": "number"
@@ -1527,6 +1545,19 @@
             "type": "array",
             "title": "Reference Image Ids",
             "description": "Images from `POST /image/upload` or earlier image jobs, in prompt order. The first is the image being edited; the rest are extra references."
+          },
+          "source_video_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Video Id",
+            "description": "A video from `POST /video/upload` or a video job, to generate from (models with `supports_source_video`). Refer to it as `@Video 1`; `reference_image_ids` are then extra references from `@Image 1`."
           }
         },
         "additionalProperties": false,
