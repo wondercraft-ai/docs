@@ -1,0 +1,71 @@
+---
+title: "Cookbook: Marketing video ads with MCP"
+sidebarTitle: "Cookbook: Marketing video ads"
+description: "Generate multi-variant 9:16 paid-social video ad clips, ElevenLabs or Gemini voiceovers, music, and sound effects directly from Claude Code, Gemini CLI, Cursor (Grok Build), Claude, ChatGPT, or n8n using the Wondercraft MCP server."
+keywords: ["AI video ads", "MCP", "paid social ads", "creative testing", "Claude", "ChatGPT", "Cursor", "n8n", "ElevenLabs", "Fal.ai", "Google Veo"]
+---
+
+Performance marketing teams and paid-social agencies test dozens of creative hooks every week—usually jumping between one tool for image variations, another for video generation, another for voiceover, and another for music and sound effects.
+
+With the [Wondercraft MCP server](/mcp-server), your assistant orchestrates the entire asset pack in a single thread (using **Google** Veo, Gemini 3.8 Flash TTS, Lyria 3.5, and Nano Banana, **ElevenLabs** voices/music/SFX, and top **Fal.ai**-hosted models), shows exact credit costs before running anything, and saves every clip and audio track to your Wondercraft workspace for final timeline assembly, captions, and Brand Kit polish.
+
+<Info>
+  **Prerequisites:** Connect `https://mcp.wondercraft.ai/mcp` in Claude Code, Gemini CLI, Cursor (Grok Build), Claude, ChatGPT, or n8n. Need an API key? [Open Wondercraft Studio →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
+</Info>
+
+## Workflow: 1 product photo → 3 paid-social ad hook variants
+
+In one conversation, your agent will:
+
+1. **Inspect available models & credit pricing** (`list_image_models`, `list_video_models`, `search_voices`)—free, zero credits spent.
+2. **Ingest your product photo** (`create_upload_link` or `upload_image` from a public URL) so the real product stays consistent across scenes.
+3. **Generate 3 distinct 9:16 opening hook frames** (`generate_image`) tailored to different paid-social angles (e.g., *Problem/Agitation*, *Lifestyle Demo*, *Close-up Texture*).
+4. **Animate each frame into a 5-second vertical clip** (`generate_video` using `start_frame_image_id`) so you can A/B test thumb-stopping hooks on Meta, TikTok, or YouTube Shorts.
+5. **Record 3 matching ad voiceovers** (`create_podcast_from_script` with **ElevenLabs V4** or **Gemini 3.8 Flash TTS**) plus a custom 15-second music bed (**Google Lyria 3.5** or **ElevenLabs**) and transition SFX (`generate_sound_effect`).
+6. **Assemble and brand in Studio:** Open your saved assets in [Wondercraft Studio](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs) to snap clips onto the timeline, apply your Brand Kit, add captions, and export.
+
+## Copy-paste prompt (Claude Code, Gemini CLI, Cursor, Claude, or ChatGPT)
+
+Paste this prompt after connecting Wondercraft MCP and replace the bracketed details with your campaign brief:
+
+```text
+You are connected to the Wondercraft MCP server. Help me produce a 3-variant paid-social video ad asset pack for [BRAND / PRODUCT: e.g., Solis Daily Vitamin C Serum].
+
+Target format: 9:16 vertical (Meta Reels / TikTok), 15 seconds per ad.
+Target audience: [AUDIENCE: e.g., skincare shoppers looking for fast morning glow].
+Key offer / CTA: [CTA: e.g., "Try risk-free for 30 days at solisskin.com"].
+
+Follow these steps strictly in order:
+1. Call verify_api_key, list_image_models, list_video_models, and search_voices (filter for energetic, natural US English voices). Do NOT generate anything yet.
+2. Give me a one-time upload link (create_upload_link) so I can upload our product bottle PNG. Wait until I confirm the upload is complete.
+3. Propose 3 distinct 3-second opening hook concepts (Hook A: problem-first, Hook B: morning routine demo, Hook C: macro texture close-up) plus a 15-second voiceover script for each, and show me the exact estimated credit cost for:
+   - 3 reference-guided 9:16 images (one per hook, referencing my uploaded product image)
+   - 3 animated 5-second 9:16 video clips (image-to-video from those 3 frames)
+   - 3 voiceovers using ElevenLabs V4 or Gemini 3.8 Flash TTS
+   - 1 upbeat 15-second background music track (Google Lyria 3.5 or ElevenLabs)
+4. Wait for my approval before running the paid generation calls. Once approved, run the jobs, poll until succeeded, and return every download URL organized by Hook A / B / C so I can drop them into Wondercraft Studio.
+```
+
+## Creative iteration prompts (after your first pack)
+
+Once your base assets exist in the thread, ask your assistant to iterate without starting over:
+
+- **Swap scene or persona while keeping the product identical:** *"Keep `@Image 1` (our product bottle) and generate a new 9:16 scene in a bright kitchen with natural morning light, then animate it for 5 seconds."*
+- **Test a new voice style for the winning visual hook:** *"Search for 3 British female voices with a conversational, authentic tone, and re-record Hook B's script with delivery instructions: upbeat, friendly, brisk social-ad pacing."*
+- **Add sonic polish:** *"Generate a 2-second crisp glass-pop sound effect and a 15-second upbeat lo-fi pop music bed with Google Lyria 3.5."*
+- **Localize a winning ad into a new market:** *"Translate our winning Hook B script into Spanish and French, search for native Spanish and French voices, and generate both localized voiceovers."*
+
+## Automating weekly ad variations in n8n
+
+Agencies running recurring creative sprints can wire Wondercraft MCP directly into an **n8n AI Agent** workflow:
+
+1. **Trigger:** New row in Airtable / Notion / Google Sheets (`Product Image URL`, `Hook Angle`, `Script`, `Aspect Ratio`, `Voice Style`).
+2. **AI Agent Node** connected to the **MCP Client Tool** (`https://mcp.wondercraft.ai/mcp`, HTTP Streamable, `X-API-KEY` Header Auth).
+3. **Human-in-the-loop gate (recommended):** Have the agent run `list_video_models` + `list_image_models` and post the itemized credit estimate to Slack for approval before triggering `generate_image`, `generate_video`, and `create_podcast_from_script`.
+4. **Output:** Store the returned asset links back in Airtable/Notion alongside the Wondercraft workspace link so editors can finalize captions and Brand Kit styling in Studio.
+
+## Next steps
+
+- [Open Wondercraft Studio to create an API key →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
+- [View Pro & Team plans with higher credit capacity →](https://www.wondercraft.ai/pricing?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
+- [Book a tailored workflow demo for your agency or marketing team →](https://www.wondercraft.ai/enterprise?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)

@@ -62,7 +62,9 @@
     {
       "group": "Integrations",
       "pages": [
-        "mcp-server"
+        "mcp-server",
+        "mcp-marketing-video-ads",
+        "mcp-ld-training-videos"
       ]
     },
     {
