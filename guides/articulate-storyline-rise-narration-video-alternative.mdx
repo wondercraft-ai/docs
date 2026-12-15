@@ -1,0 +1,53 @@
+---
+title: "Articulate Storyline & Rise 360 Narration & Training Video Alternative"
+description: "Migrate retiring Articulate 360 ElevenLabs voices before January 1, 2027, clone a permanent brand narrator, and upgrade Storyline and Rise courses into localized corporate training videos."
+---
+
+On **January 1, 2027**, Articulate is permanently retiring **19 legacy ElevenLabs text-to-speech voices** inside Storyline 360, Rise 360, and Frontline: *Roger, Sarah, Laura, Charlie, George, Callum, River, Harry, Liam, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, and Bill*. Already-compiled audio tracks remain playable in published courses, but after December 31, 2026, instructional designers can no longer edit scripts or regenerate audio with those voices.
+
+Because Articulate Storyline 360 and Rise 360 do not offer a single-click global voice swap across multi-module SCORM libraries—and substituting preset voices shifts tone and pacing mid-course—L&D teams use **Wondercraft** as a dedicated external narration and commercial training-video studio alongside Articulate 360.
+
+## Why L&D teams migrate narration outside built-in authoring TTS
+
+| Migration requirement | Built-in Articulate 360 TTS | Wondercraft Studio & API |
+|---|---|---|
+| **Immune to third-party voice retirement** | Preset voices can be deprecated | **Custom brand narrator voice cloning** you own across every future module |
+| **Voice catalog & localization** | Limited built-in roster | **2,000+ ElevenLabs V4 & Google Gemini 3.8 Flash TTS voices** in **140+ languages** |
+| **Pronunciation, pauses & pacing** | Basic text-to-speech box | Word-level pronunciation controls, timed pauses, and multitrack audio editing |
+| **Multi-module batch updates** | Slide-by-slide / block-by-block | Script-driven timeline + REST API & [Wondercraft MCP](/mcp-server) |
+| **Upgrading slides into video** | Static slides + audio | Full video studio (**ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **HeyGen Avatar 6 Turbo**, **Google Lyria 3.5**) |
+| **Team review & enterprise security** | Individual author workflow | Pro includes **up to 3 seats from $45/mo billed annually**; SOC 2 & GDPR compliant, zero training on customer data |
+
+## 4-step migration workflow before January 1, 2027
+
+### 1. Audit courses and standardize slide IDs
+Export narration scripts from Storyline 360 (via Translation Word/XLIFF export) or Rise 360 into a spreadsheet keyed by stable file names such as `M01_S03_compliance_intro.mp3`. Keeping deterministic IDs makes replacing audio blocks repeatable across annual policy updates.
+
+### 2. Lock in one permanent corporate narrator voice
+Instead of swapping into another preset voice that could be deprecated later, clone an approved internal narrator (with written consent) or select a consistent **ElevenLabs V4** or **Google Gemini 3.8 Flash TTS** voice in Wondercraft. Reuse the exact same voice ID across English and localized editions in 140+ languages.
+
+### 3. Generate, tune pronunciation, and export clean WAV/MP3
+Paste module scripts into Wondercraft, refine acronym pronunciation, emphasis, and pauses on the timeline, and export clean **44.1 kHz WAV or MP3** files ready to drop directly into Storyline 360 slides or Rise 360 audio blocks. For large multi-course libraries, automate audio generation through the [Wondercraft API](/quickstart) or [Wondercraft MCP](/mcp-server).
+
+### 4. Upgrade high-impact modules into localized training videos
+Where static slide decks underperform (onboarding, security awareness, sales enablement, and SOP walkthroughs), convert the same script directly into full commercial training video inside Wondercraft:
+
+1. **Combine presenter and visual storytelling:** Pair **HeyGen Avatar 6 Turbo** (1080p lip-sync presenters) with generative B-roll and workplace scenarios from **ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, and **Google Gemini Omni Flash**—plus **Topaz Upscale** for crisp delivery.
+2. **Finish audio on one timeline:** Layer **ElevenLabs V4** narration, sound effects, and **Google Lyria 3.5** background music without exporting to a separate NLE.
+3. **Localize into 140+ languages:** Keep consistent narrator tone, captions, and pacing across global regions without reshoots.
+4. **Automate policy refreshes:** Trigger module updates programmatically via the [Image & Video Generation API](/image-video-generation) or [Wondercraft MCP](/mcp-server) from Claude, ChatGPT, or Cursor.
+
+## Pricing for L&D teams
+
+- **Free ($0/mo):** 150 credits, full video editor access, up to 720p export—no credit card required to test a full Storyline or Rise module migration.
+- **Creator ($25/mo monthly or $21/mo billed annually):** 1,000 credits, full commercial rights, no watermark, all premium models, 1 custom character, and API access.
+- **Pro (from $45/mo billed annually):** 2,000–6,000 credit tiers, **up to 3 team seats included** (ideal for an instructional designer, SME, and compliance reviewer), 4K upscaling, unlimited custom characters, up to 3 concurrent generations, and custom branded share pages.
+- **Enterprise:** Custom credits and seats, SOC 2 & GDPR compliance, zero training on customer data, SAML SSO & MFA, SLA, DPA, indemnity protection on generated output, custom security review, and RBAC.
+
+<Card
+  title="Test a Storyline or Rise module migration free (150 credits)"
+  icon="video"
+  href="https://www.wondercraft.ai/solutions/training-videos?utm_source=docs&utm_medium=guide&utm_campaign=exp08_articulate_ld&ref=exp08_articulate_ld"
+>
+  Start on Wondercraft's Free tier (no card required) to test ElevenLabs V4 narration, permanent brand voice cloning, and localized training video scenes.
+</Card>
