@@ -5,7 +5,7 @@ description: "Produce multi-variant paid social video ads combining ByteDance Se
 
 Performance marketing teams and creative agencies running clip-only AI video generators like Higgsfield often hit three production bottlenecks once campaigns scale: steep per-seat team pricing and tier-gated models, stitching voiceovers and music across separate tools, and rebuilding ad hooks manually when moving from web UI experiments to automated MCP/API workflows.
 
-**Wondercraft** combines frontier video and image generation (**ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **HeyGen Avatar 6 Turbo**, **Topaz Upscale**, **Google Nano Banana 3**, **FLUX 3**, **Ideogram 4.6**), studio voiceovers (**ElevenLabs V4** and **Google Gemini 3.8 Flash TTS** across 140+ languages), AI music and sound effects (**Google Lyria 3.5**), and a full browser multitrack timeline editor inside one commercial workspace—with native REST API and MCP automation.
+**Wondercraft** combines frontier video and image generation (**ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **HeyGen Avatar 6 Turbo**, **Topaz Upscale**, **Google Nano Banana 3**, **FLUX 3**, **ByteDance Seedream 5**), studio voiceovers (**ElevenLabs V4** and **Google Gemini 3.8 Flash TTS** across 140+ languages), AI music and sound effects (**Google Lyria 3.5**), and a full browser multitrack timeline editor inside one commercial workspace—with native REST API and MCP automation.
 
 ## How Wondercraft compares for commercial video ad production
 
@@ -16,8 +16,8 @@ Performance marketing teams and creative agencies running clip-only AI video gen
 | **Music & audio mixing** | External editor required | Built-in **Google Lyria 3.5** music + multitrack timeline audio mixing |
 | **Editing finished ads** | Export raw clips to a separate NLE | Full browser multitrack timeline editor with captions, branding & 4K upscaling on Pro |
 | **Multi-variant automation** | Unlimited web promos excluded from MCP/CLI | REST API (`/v1/video`, `/v1/image`) + [Wondercraft MCP](/mcp-server) on transparent `$0.02/credit` rates |
-| **3-person team pricing** | Per-seat business billing ($45–$55/seat/mo = $135–$165/mo for 3 seats) | **Pro starts at $45/mo billed annually with up to 3 team users included** |
-| **Enterprise security** | Custom enterprise tier | **SOC 2 & GDPR compliant**, zero training on customer data, SAML SSO, audit logs & output indemnity |
+| **3-person team pricing** | Per-seat business billing ($45–$55/seat/mo = $135–$165/mo for 3 seats) | **Pro starts at $42/mo billed annually ($50/mo monthly) with up to 3 team users included** |
+| **Enterprise security** | Custom enterprise tier | **SOC 2 & GDPR compliant** platform-wide; Enterprise adds SAML SSO, SLA, DPA, audit logs & output indemnity |
 
 ## Production workflow: Brief to localized paid social variants
 
@@ -26,7 +26,7 @@ Maintain consistent product packaging, typography, and scene styling across ad h
 
 ### 2. Match model economics to each stage of production
 Query `GET /v1/video/models` to inspect available resolutions (`480p` to `4k`), aspect ratios (`9:16` for Reels/TikTok/Shorts, `16:9` for YouTube, `1:1` for feeds), and exact credit cost per second before dispatching renders:
-- **Rapid hook testing:** **Grok Imagine Video** (`5 cr/s` at 720p) or **Google Gemini Omni Flash** (`8 cr/s` at 720p) and **MiniMax Hailuo 3** for high-throughput creative iteration.
+- **Rapid hook testing:** **Google Gemini Omni Flash** (`8 cr/s` at 720p) and **MiniMax Hailuo 3** for high-throughput creative iteration.
 - **Hero product & cinematic scenes:** **ByteDance Seedance 2.5** (`30 cr/s` at 720p, native audio) and **Kling 4.0** for flagship shots, finished with **Topaz Upscale**.
 - **Spokesperson / UGC hooks:** **HeyGen Avatar 6 Turbo** (`8 cr/s`, 1080p lip-sync presenter).
 
@@ -40,7 +40,7 @@ Once a hook performs in one market, localize the voiceover script into 140+ lang
 
 - **Free ($0/mo):** 150 credits, full video editor access, up to 720p export (no card required).
 - **Creator ($25/mo monthly or $21/mo billed annually):** 1,000 credits, no watermark, full commercial rights, all premium models unlocked, 1 custom character, and API access.
-- **Pro (from $45/mo billed annually):** 2,000–6,000 credit tiers, **up to 3 team seats included**, 4K upscaling, unlimited custom characters, up to 3 concurrent generations, and custom branded share pages for client review.
+- **Pro ($50/mo monthly or from $42/mo billed annually):** 2,000–6,000 credit tiers, **up to 3 team seats included**, 4K upscaling, unlimited custom characters, up to 3 concurrent generations, and custom branded share pages for client review.
 - **Enterprise:** Custom credits and seats, SOC 2 & GDPR compliance, zero training on customer data, SAML SSO, SLA, DPA, indemnity protection on generated output, and RBAC.
 
 <Card
