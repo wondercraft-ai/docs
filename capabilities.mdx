@@ -1,42 +1,54 @@
 ---
-title: "Capabilities"
+title: 'Capabilities'
+description: 'Commercial AI video, image, avatar, multilingual narration, music, and sound-effect capabilities across the Wondercraft API, MCP server, and Studio.'
 ---
 
-**For audio, the Wondercraft API lets you perform four broad intents:**
+Wondercraft provides a unified API and [MCP server](/mcp-server) for commercial AI video production, studio-grade narration, branded imagery, original music, and sound effects — backed by Wondercraft Studio for multi-layer timeline editing and team collaboration.
 
-1. Create a natural podcast with 2 hosts using Convo Mode, [using AI to generate a script](/api-reference/endpoint/convo_mode_ai_scripted)
-2. Create a natural podcast with 2 hosts using Convo Mode, [with a user provided script](/api-reference/endpoint/convo_mode_user_scripted)
-3. Create any other audio content (audio ads, podcasts with more or less than 2 speakers, meditations, audiobooks), [using AI to generate a script](/api-reference/endpoint/generate_podcast)
-4. Create any other audio content, [with a user provided script](/api-reference/endpoint/user_scripted)
+## Commercial AI Video & Image Generation
 
+Generate production-ready commercial video scenes and on-brand visual assets using live flagship models (**ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **HeyGen Avatar 6 Turbo**, **Topaz Upscale**, **Nano Banana 3**, **FLUX 3**, **ByteDance Seedream 5**, and **OpenAI GPT Image 2.5**):
 
-**For these actions, the API supports the ability to:**
+1. [Generate videos](/api-reference/endpoint/generate_video) from a text prompt, start and end frames (image-to-video), reference images or video clips, or by editing an existing source video (`POST /video`).
+2. [Generate images](/api-reference/endpoint/generate_image) from a prompt, or edit and combine uploaded brand and product reference assets (`POST /image`).
+3. Upload [reference images](/api-reference/endpoint/upload_image) (PNG, JPEG, WebP up to 20 MB) and [reference or source videos](/api-reference/endpoint/upload_video) (MP4, MOV up to 100 MB / 60s) for character, product, and motion consistency.
+4. Query [video models](/api-reference/endpoint/list_video_models) and [image models](/api-reference/endpoint/list_image_models) dynamically for supported modes, aspect ratios (`9:16`, `16:9`, `1:1`), resolutions (`480p`–`4k`), durations, and exact credit rates.
 
-- Choose which voices you want to use
-    - Retrieve the voiceID’s from the studio, including any voice clones and custom voices
-    - Otherwise, default voices will be used
-- Add music and control its playback *(Not supported by the two Convo Mode podcast endpoints)*
-    - Choose your clip and retrieve the musicID from the studio
-    - Add a fade in and out for a set duration of time
-    - Set when the music playback should start and end
-    - Control the volume of the music clip
-- Add ‘Delivery Instructions’ prompt on how you want the dialogue to delivered *(Only supported by the two Convo Mode podcast endpoints)*
-    - Specify things like tone, accent, pace, the vibe between the two speakers
-    - On ElevenLabs models, the instructions are applied as audio tags such as `[laughs]` or `[whispers]`
-- Choose the model that voices the dialogue *(Only supported by the two Convo Mode podcast endpoints)*
-    - Gemini 3.8 Flash TTS by default, or ElevenLabs V3, V4 or V4 Turbo. See [Choosing the Convo Mode model](/advanced-usage#choosing-the-convo-mode-model)
+See the [Image & Video Generation](/image-video-generation) guide for complete Python examples.
 
-**The API also lets you generate images and videos:**
+## Studio Voice, Narration & Multi-Speaker Dialogue
 
-1. [Generate images](/api-reference/endpoint/generate_image) from a prompt, or edit and combine your own images
-2. [Generate videos](/api-reference/endpoint/generate_video) from a prompt, a start (and end) frame, reference images and clips, or by editing an existing video
-3. Upload [reference images](/api-reference/endpoint/upload_image) and [videos](/api-reference/endpoint/upload_video) to use as inputs
-4. Choose the model, resolution, aspect ratio and duration, with credits listed per model and resolution
+Produce commercial ad reads, multilingual L&D course narration, product explainers, and two-speaker conversational tracks across 2,000+ studio voices and custom brand voice clones (powered by **Google Gemini 3.8 Flash TTS** and **ElevenLabs V3, V4, and V4 Turbo**):
 
-See the [Image & Video Generation](/image-video-generation) guide for examples.
+1. Generate single- or multi-speaker commercial narration, ad reads, and training audio [with an AI-generated script](/api-reference/endpoint/generate_podcast) or [with your exact user-provided script](/api-reference/endpoint/user_scripted).
+2. Generate natural two-speaker conversational dialogue using Convo Mode [with an AI-generated script](/api-reference/endpoint/convo_mode_ai_scripted) or [with a user-provided script](/api-reference/endpoint/convo_mode_user_scripted).
 
-**The API does not currently support the following capabilities. Please use the Wondercraft Studio to achieve these functionalities:**
+**Narration & dialogue controls supported via API:**
 
-- Performing timeline controls on voice, such as speed, splitting, trimming, adding or removing pauses, volume and duplication
-- Uploading your own audio clips and music (images and videos can be uploaded as generation inputs)
-- Iteratively editing from a draft or starting point
+* **Voice & brand clone selection:** Pass any `voice_id` from Wondercraft Studio (including custom brand voice clones and regional accents), or search voices programmatically via [Search voices](/api-reference/endpoint/search_voices).
+* **Background music mixing:** Attach a `music_id` with custom fade-in/fade-out durations, start/end timestamps, and volume levels *(supported on single/multi-speaker narration endpoints)*.
+* **Delivery instructions:** Direct tone, accent, pace, and speaker energy via prompt instructions, including ElevenLabs audio tags such as `[laughs]` or `[whispers]` *(supported on Convo Mode endpoints)*.
+* **TTS model selection:** Choose Google Gemini 3.8 Flash TTS by default, or ElevenLabs V3, V4, and V4 Turbo. See [Choosing the Convo Mode model](/advanced-usage#choosing-the-convo-mode-model).
+
+## AI Music & Sound Effects
+
+Score commercial ads and training modules programmatically without third-party stock licensing friction:
+
+* [Generate original music](/api-reference/endpoint/generate_music) from a prompt (powered by **Google Lyria 3.5** and studio music models) with per-minute credit pricing listed by [List music models](/api-reference/endpoint/list_music_models).
+* [Generate custom sound effects](/api-reference/endpoint/generate_sound_effect) for transitions, UI cues, and ad impacts at flat per-sound credit rates listed by [List sound effect models](/api-reference/endpoint/list_sound_effect_models).
+
+## API & MCP vs. Wondercraft Studio
+
+Use the API and the [MCP server](/mcp-server) at https://mcp.wondercraft.ai/mcp for high-volume programmatic generation, agentic creative workflows, and localization pipelines. Open Wondercraft Studio when your team needs hands-on editorial control:
+
+| Capability | Available in |
+| :--- | :--- |
+| AI video, image & avatar models | API, MCP & Studio |
+| Studio narration, 2,000+ voices & clones | API, MCP & Studio |
+| Original AI music & sound effects | API, MCP & Studio |
+| Reference image & source video uploads | API, MCP & Studio |
+| Timeline editing (split, trim, speed, ducking) | Studio |
+| Custom external audio & music uploads | Studio |
+| Team review & drafts (Pro: 3 seats, from $42/mo annual) | Studio |
+
+For platform-wide SOC 2, GDPR, and zero-training documentation, visit [trust.wondercraft.ai](https://trust.wondercraft.ai/). SAML/SSO, SLA, DPA, and output indemnity are available on Enterprise (see [wondercraft.ai/pricing](https://www.wondercraft.ai/pricing) and [wondercraft.ai/enterprise](https://www.wondercraft.ai/enterprise)).

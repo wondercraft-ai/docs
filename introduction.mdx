@@ -1,6 +1,6 @@
 ---
-title: Introduction
-description: "Generate audio, images and video via API"
+title: 'Introduction'
+description: 'Generate commercial AI video ads, L&D corporate training videos, studio voiceovers, images, and music via API or MCP.'
 ---
 
 <img
@@ -16,12 +16,29 @@ description: "Generate audio, images and video via API"
 
 ## Welcome
 
-Discover how to create podcasts, audio ads, meditations, audiobooks, images and videos using the Wondercraft API.
+Build commercial AI video ads, localized L&D corporate training modules, studio voiceovers, branded visuals, original music, and sound effects with a single API key or through the [Wondercraft MCP server](/mcp-server).
 
-Create an AI-generated podcast with two hosts using Convo Mode, or create an audio ad from prompt to full spec. Visit the [Capabilities](/capabilities) page to get a better understanding of what you can can do using the API. You can expect 1 min of generated audio to cost roughly 10 credits.
+Wondercraft gives marketing teams, creative agencies, and enterprise learning teams one unified media production layer across leading video, image, avatar, voice, and music models — without juggling separate vendor keys or billing accounts.
 
-You can also generate images and videos from a prompt or from your own reference images and clips. Their credits depend on the model and resolution, and are listed by the models endpoints. See the [Image & Video Generation](/image-video-generation) guide.
+<CardGroup cols={2}>
+  <Card title="Image & Video Generation" icon="film" href="/image-video-generation">
+    Generate commercial videos and reference-locked visuals from prompts, start/end frames, or source clips via `POST /video` and `POST /image`.
+  </Card>
+  <Card title="Wondercraft MCP Server" icon="plug" href="/mcp-server">
+    Connect Claude Code, ChatGPT, Cursor, Gemini CLI, or n8n in one line of config.
+  </Card>
+  <Card title="Cookbook: Marketing video ads" icon="bullhorn" href="/mcp-marketing-video-ads">
+    Produce multi-variant 9:16 paid-social ad creatives with voiceovers, music, and SFX from a single creative brief.
+  </Card>
+  <Card title="Cookbook: L&D training videos" icon="graduation-cap" href="/mcp-ld-training-videos">
+    Convert SOPs, compliance policies, and onboarding decks into localized 16:9 training scenes and studio narration.
+  </Card>
+</CardGroup>
 
-To use Wondercraft from Claude, ChatGPT or another AI assistant without writing code, connect the [Wondercraft MCP server](/mcp-server).
+## Pricing, Credits & Next Steps
 
-Otherwise, just head to the Quickstart page to get started.
+- **Transparent usage credits:** Query exact per-second video, per-image, per-minute music, and per-sound credit rates live from the `/video/models`, `/image/models`, `/music/models`, and `/sound-effect/models` endpoints. Generated narration averages roughly 10 credits per minute.
+- **Team-ready plans:** Start on the Free tier ($0, 150 credits), scale on Creator from $21/mo billed annually ($250/yr) or $25/mo monthly, or equip a 3-seat marketing or L&D team on Pro from $42/mo billed annually ($500/yr) or $50/mo monthly (2,000+ credits with API & MCP access).
+- **Enterprise security:** Review platform-wide SOC 2, GDPR, and zero-training commitments at [trust.wondercraft.ai](https://trust.wondercraft.ai/). SAML/SSO, SLA, DPA, and output indemnity are available on Enterprise (see [wondercraft.ai/pricing](https://www.wondercraft.ai/pricing) and [wondercraft.ai/enterprise](https://www.wondercraft.ai/enterprise)).
+
+Visit [Capabilities](/capabilities) to compare API, MCP, and Wondercraft Studio features, or head straight to [Quickstart](/quickstart) to run your first API job.
