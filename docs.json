@@ -30,6 +30,14 @@
               "mcp-marketing-video-ads",
               "mcp-ld-training-videos"
             ]
+          },
+          {
+            "group": "Commercial Video & L&D Guides",
+            "pages": [
+              "guides/articulate-storyline-rise-narration-video-alternative",
+              "guides/commercial-video-ads-higgsfield-alternative",
+              "guides/corporate-ld-training-videos-synthesia-alternative"
+            ]
           }
         ]
       },

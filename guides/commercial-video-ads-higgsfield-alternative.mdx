@@ -1,0 +1,52 @@
+---
+title: "Commercial Video Ads & Multi-Model Studio (Higgsfield Alternative)"
+description: "Produce multi-variant paid social video ads combining ByteDance Seedance 2.5, Kling 4.0, MiniMax Hailuo 3, Google Gemini Omni Flash, ElevenLabs V4 voiceovers, Google Lyria 3.5 music, a multitrack timeline editor, and MCP/API automation."
+---
+
+Performance marketing teams and creative agencies running clip-only AI video generators like Higgsfield often hit three production bottlenecks once campaigns scale: steep per-seat team pricing and tier-gated models, stitching voiceovers and music across separate tools, and rebuilding ad hooks manually when moving from web UI experiments to automated MCP/API workflows.
+
+**Wondercraft** combines frontier video and image generation (**ByteDance Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **HeyGen Avatar 6 Turbo**, **Topaz Upscale**, **Google Nano Banana 3**, **FLUX 3**, **ByteDance Seedream 5**), studio voiceovers (**ElevenLabs V4** and **Google Gemini 3.8 Flash TTS** across 140+ languages), AI music and sound effects (**Google Lyria 3.5**), and a full browser multitrack timeline editor inside one commercial workspace—with native REST API and MCP automation.
+
+## How Wondercraft compares for commercial video ad production
+
+| Capability | Clip-only generators (e.g., Higgsfield) | Wondercraft AI Video Studio |
+|---|---|---|
+| **Frontier video models** | Tier-gated (Starter excludes full Seedance 2.5) | **All premium models unlocked from Creator ($21/mo annual):** Seedance 2.5, Kling 4.0, MiniMax Hailuo 3, Gemini Omni Flash, HeyGen Avatar 6 Turbo, Topaz Upscale |
+| **Voiceover, dubbing & SFX** | External tool required for full ad narration | 2,000+ **ElevenLabs V4** & **Google** voices, custom brand voice cloning, AI SFX |
+| **Music & audio mixing** | External editor required | Built-in **Google Lyria 3.5** music + multitrack timeline audio mixing |
+| **Editing finished ads** | Export raw clips to a separate NLE | Full browser multitrack timeline editor with captions, branding & 4K upscaling on Pro |
+| **Multi-variant automation** | Unlimited web promos excluded from MCP/CLI | REST API (`/v1/video`, `/v1/image`) + [Wondercraft MCP](/mcp-server) on transparent `$0.02/credit` rates |
+| **3-person team pricing** | Per-seat business billing ($45–$55/seat/mo = $135–$165/mo for 3 seats) | **Pro starts at $42/mo billed annually ($50/mo monthly) with up to 3 team users included** |
+| **Enterprise security** | Custom enterprise tier | **SOC 2 & GDPR compliant** platform-wide; Enterprise adds SAML SSO, SLA, DPA, audit logs & output indemnity |
+
+## Production workflow: Brief to localized paid social variants
+
+### 1. Upload brand reference assets for visual continuity
+Maintain consistent product packaging, typography, and scene styling across ad hooks by uploading reference images or clips first (`POST /v1/upload` or inside Wondercraft Studio). **ByteDance Seedance 2.5** supports up to 50 multimodal reference inputs, and **Kling 4.0** supports multi-reference continuity (`@Image1..10`, `@Video1..5`). See [Image & Video Generation](/image-video-generation) for exact Python examples.
+
+### 2. Match model economics to each stage of production
+Query `GET /v1/video/models` to inspect available resolutions (`480p` to `4k`), aspect ratios (`9:16` for Reels/TikTok/Shorts, `16:9` for YouTube, `1:1` for feeds), and exact credit cost per second before dispatching renders:
+- **Rapid hook testing:** **Google Gemini Omni Flash** (`8 cr/s` at 720p) and **MiniMax Hailuo 3** for high-throughput creative iteration.
+- **Hero product & cinematic scenes:** **ByteDance Seedance 2.5** (`30 cr/s` at 720p, native audio) and **Kling 4.0** for flagship shots, finished with **Topaz Upscale**.
+- **Spokesperson / UGC hooks:** **HeyGen Avatar 6 Turbo** (`8 cr/s`, 1080p lip-sync presenter).
+
+### 3. Layer studio voiceover, music, and SFX on one timeline
+Pair generated shots with **ElevenLabs V4** or **Google** voiceovers, fine-tune pauses and brand-name pronunciation, add **Google Lyria 3.5** background music and SFX, and cut 15-second and 30-second versions without leaving the browser.
+
+### 4. Localize winning hooks across regions via API or MCP
+Once a hook performs in one market, localize the voiceover script into 140+ languages—or trigger multi-variant ad blueprints directly from Claude, ChatGPT, or Cursor via the [Wondercraft MCP server](/mcp-server).
+
+## Pricing & commercial rights
+
+- **Free ($0/mo):** 150 credits, full video editor access, up to 720p export (no card required).
+- **Creator ($25/mo monthly or $21/mo billed annually):** 1,000 credits, no watermark, full commercial rights, all premium models unlocked, 1 custom character, and API access.
+- **Pro ($50/mo monthly or from $42/mo billed annually):** 2,000–6,000 credit tiers, **up to 3 team seats included**, 4K upscaling, unlimited custom characters, up to 3 concurrent generations, and custom branded share pages for client review.
+- **Enterprise:** Custom credits and seats, SOC 2 & GDPR compliance, zero training on customer data, SAML SSO, SLA, DPA, indemnity protection on generated output, and RBAC.
+
+<Card
+  title="Build commercial AI video ads in Wondercraft Studio"
+  icon="film"
+  href="https://www.wondercraft.ai/solutions/ai-video-ads?utm_source=docs&utm_medium=guide&utm_campaign=seo_docs_video_ads&ref=seo_docs_video_ads"
+>
+  Test ByteDance Seedance 2.5, Kling 4.0, MiniMax Hailuo 3, Google Gemini Omni Flash, ElevenLabs V4 voiceovers, and multitrack timeline editing on the Free 150-credit plan.
+</Card>
