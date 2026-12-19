@@ -5,9 +5,9 @@ description: "Turn SOPs, compliance policies, and onboarding checklists into loc
 keywords: ["L&D training video", "onboarding video", "multilingual voiceover", "compliance training", "MCP", "Claude", "ChatGPT", "ElevenLabs", "Gemini TTS"]
 ---
 
-L&D, HR, and Customer Enablement teams spend weeks converting updated SOPs, compliance handbooks, and product-release notes into training modules—and repeating that work for every language region.
+When an onboarding checklist changes, training teams often have to update the same lesson in several languages.
 
-With the [Wondercraft MCP server](/mcp-server), your team can paste an internal document or checklist into Claude, ChatGPT, or Cursor and generate **studio-grade multilingual voiceovers** (**Google Gemini 3.8 Flash TTS** and **ElevenLabs V3/V4/V4 Turbo** across 2,000+ voices), **consistent 16:9 visual training scenes** (**Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, and **HeyGen Avatar 6 Turbo**), and **custom background audio** in minutes—backed by **SOC 2 Type 2 & GDPR compliance** (customer data is never used to train AI models) and explicit credit confirmation before every job.
+With the [Wondercraft MCP server](/mcp-server), your team can paste a checklist approved for sharing into Claude, ChatGPT, or Cursor and generate **studio-grade multilingual voiceovers** (**Google Gemini 3.8 Flash TTS** and **ElevenLabs V3/V4/V4 Turbo** across 2,000+ voices), **consistent 16:9 visual training scenes** (**Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, and **HeyGen Avatar 6 Turbo**), and **custom background audio**. Review the scripts and credit estimate before you generate the assets.
 
 <Info>
   **Prerequisites:** Connect `https://mcp.wondercraft.ai/mcp` in Claude, ChatGPT, Cursor, or Claude Code with a paid Wondercraft workspace API key. [Get your API key in Studio →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
@@ -18,8 +18,8 @@ With the [Wondercraft MCP server](/mcp-server), your team can paste an internal 
 In a single session, your assistant will:
 
 1. **Structure your source document** into a clear 3-to-5-section lesson script (learning objective, step-by-step walkthrough, common mistakes, and takeaway check).
-2. **Select locale-appropriate voices** (`list_voice_filters`, `search_voices`) for each target region (e.g., US English, UK English, German, Spanish, French, Japanese)—free, zero credits spent.
-3. **Generate localized studio narration** (`create_podcast_from_script`) using **Gemini 3.8 Flash TTS** or **ElevenLabs V4** with calm, clear instructional pacing — matched scene-by-scene to your 16:9 visuals.
+2. **Select locale-appropriate voices** (`list_voice_filters`, `search_voices`) for each target region (e.g., US English, UK English, German, Spanish, French, Japanese). Voice searches cost no credits.
+3. **Generate localized studio narration** (`create_podcast_from_script`) using **Gemini 3.8 Flash TTS** or **ElevenLabs V4** with calm, clear instructional pacing. Match the narration to each 16:9 scene.
 4. **Create matching 16:9 training visuals & animated cutaways** (`list_image_models`, `generate_image`, `generate_video`) so every section has clean, on-brand B-roll or explainer imagery.
 5. **Finalize in Wondercraft Studio:** Open the generated audio tracks and visuals in [Wondercraft Studio](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs) to sync captions, apply your corporate Brand Kit, review with SMEs, and export for your LMS.
 
@@ -57,9 +57,9 @@ First:
 
 ## Governance & enterprise guardrails
 
-- **Cost predictability:** Before any paid tool call, Wondercraft MCP surfaces the exact credit cost and waits for user approval unless `set_price_confirmation` is explicitly toggled.
+- **Credit estimates:** With price confirmation on, Wondercraft MCP asks for approval based on an estimate, not a spending limit. Use `set_price_confirmation` to change this setting.
 - **Workspace isolation & revocation:** All generated assets stay inside the workspace tied to your API key. Admins can rotate or revoke keys instantly in **Workspace Settings → API keys**.
-- **Security & compliance:** Wondercraft supports **SOC 2 Type 2**, **GDPR**, **SAML SSO**, and **MFA**, and never trains AI models on customer inputs or outputs.
+- **Security & compliance:** Wondercraft supports **SOC 2 Type 2** and **GDPR** and never trains AI models on customer inputs or outputs. The **Enterprise** plan includes **SAML SSO** and **MFA**.
 
 ## Next steps
 

@@ -5,9 +5,9 @@ description: "Generate multi-variant 9:16 paid-social video ad clips, ElevenLabs
 keywords: ["AI video ads", "MCP", "paid social ads", "creative testing", "Claude", "ChatGPT", "Cursor", "n8n", "Seedance 2.5", "Kling 4.0", "MiniMax Hailuo 3", "Gemini Omni Flash", "Nano Banana 3", "ElevenLabs"]
 ---
 
-Performance marketing teams and paid-social agencies test dozens of creative hooks every week—usually jumping between one tool for image variations, another for video generation, another for voiceover, and another for music and sound effects.
+Performance marketing teams and paid-social agencies test dozens of creative hooks every week. They often switch tools for each image, video clip and voiceover.
 
-With the [Wondercraft MCP server](/mcp-server), your assistant orchestrates the entire asset pack in a single thread (using **Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **Nano Banana 3**, **Gemini 3.8 Flash TTS**, **Lyria 3.5**, and **ElevenLabs V4** voices/music/SFX), shows exact credit costs before running anything, and saves every clip and audio track to your Wondercraft workspace for final timeline assembly, captions, and Brand Kit polish.
+With the [Wondercraft MCP server](/mcp-server), your assistant orchestrates the entire asset pack in a single thread (using **Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **Nano Banana 3**, **Gemini 3.8 Flash TTS**, **Lyria 3.5**, and **ElevenLabs V4** voices/music/SFX), shows estimated credit costs when price confirmation is on, and saves every clip and audio track to your Wondercraft workspace for final timeline assembly, captions, and Brand Kit polish.
 
 <Info>
   **Prerequisites:** Connect `https://mcp.wondercraft.ai/mcp` in Claude Code, Gemini CLI, Cursor (Grok Build), Claude, ChatGPT, or n8n. Need an API key? [Open Wondercraft Studio →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
@@ -17,7 +17,7 @@ With the [Wondercraft MCP server](/mcp-server), your assistant orchestrates the 
 
 In one conversation, your agent will:
 
-1. **Inspect available models & credit pricing** (`list_image_models`, `list_video_models`, `search_voices`)—free, zero credits spent.
+1. **Inspect available models & credit pricing** (`list_image_models`, `list_video_models`, `search_voices`). These lookups cost no credits.
 2. **Ingest your product photo** (`create_upload_link` or `upload_image` from a public URL) so the real product stays consistent across scenes.
 3. **Generate 3 distinct 9:16 opening hook frames** (`generate_image`) tailored to different paid-social angles (e.g., *Problem/Agitation*, *Lifestyle Demo*, *Close-up Texture*).
 4. **Animate each frame into a 5-second vertical clip** (`generate_video` using `start_frame_image_id`) so you can A/B test thumb-stopping hooks on Meta, TikTok, or YouTube Shorts.
@@ -38,7 +38,7 @@ Key offer / CTA: [CTA: e.g., "Try risk-free for 30 days at solisskin.com"].
 Follow these steps strictly in order:
 1. Call verify_api_key, list_image_models, list_video_models, and search_voices (filter for energetic, natural US English voices). Do NOT generate anything yet.
 2. Give me a one-time upload link (create_upload_link) so I can upload our product bottle PNG. Wait until I confirm the upload is complete.
-3. Propose 3 distinct 3-second opening hook concepts (Hook A: problem-first, Hook B: morning routine demo, Hook C: macro texture close-up) plus a 15-second voiceover script for each, and show me the exact estimated credit cost for:
+3. Propose 3 distinct 3-second opening hook concepts (Hook A: problem-first, Hook B: morning routine demo, Hook C: macro texture close-up) plus a 15-second voiceover script for each, and show me the estimated credit cost for:
    - 3 reference-guided 9:16 images (one per hook, referencing my uploaded product image)
    - 3 animated 5-second 9:16 video clips (image-to-video from those 3 frames)
    - 3 voiceovers using ElevenLabs V4 or Gemini 3.8 Flash TTS
