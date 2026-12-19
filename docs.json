@@ -30,14 +30,6 @@
               "mcp-marketing-video-ads",
               "mcp-ld-training-videos"
             ]
-          },
-          {
-            "group": "Commercial Video & L&D Guides",
-            "pages": [
-              "guides/articulate-storyline-rise-narration-video-alternative",
-              "guides/commercial-video-ads-higgsfield-alternative",
-              "guides/corporate-ld-training-videos-synthesia-alternative"
-            ]
           }
         ]
       },
@@ -143,5 +135,22 @@
       "x": "https://x.com/wondercraft_ai",
       "linkedin": "https://www.linkedin.com/company/wondercraftai"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/guides/commercial-video-ads-higgsfield-alternative",
+      "destination": "https://www.wondercraft.ai/compare/higgsfield-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/guides/corporate-ld-training-videos-synthesia-alternative",
+      "destination": "https://www.wondercraft.ai/compare/synthesia-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/guides/articulate-storyline-rise-narration-video-alternative",
+      "destination": "https://www.wondercraft.ai/solutions/articulate-voice-alternative",
+      "permanent": true
+    }
+  ]
 }
