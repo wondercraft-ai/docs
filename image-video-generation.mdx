@@ -182,7 +182,7 @@ Video uploads accept MP4 or MOV files up to 100 MB and 60 seconds. Each model li
 
 ### Editing a video
 
-Pass the clip to edit as `source_video_id`. For models with `output_duration_follows_source`, the result is as long as the source clip, so leave out `duration`. You're charged for the clip's length.
+Pass the clip to edit as `source_video_id`. For models with `output_duration_follows_source`, the result is as long as the source clip, so leave out `duration`. You're charged for the clip's length. Models with `bills_source_video_seconds` also charge `credits_per_second` for every second of the source clip, on top of the `duration` they generate: a 20-second clip edited into 5 seconds is charged for 25 seconds.
 
 ```python
 response = requests.post(f"{API_BASE_URL}/video", headers=HEADERS, json={
@@ -195,7 +195,7 @@ response = requests.post(f"{API_BASE_URL}/video", headers=HEADERS, json={
 ## Credits
 
 - Images are charged per generated image, at the price for the chosen resolution (`credits_by_resolution`).
-- Videos are charged per second of generated video, at the price for the chosen resolution (`credits_per_second`).
+- Videos are charged per second of generated video, at the price for the chosen resolution (`credits_per_second`). In `video_to_video` mode, models with `bills_source_video_seconds` also charge that price for every second of the source clip.
 - Every create request returns `estimated_credits`. Credits are checked before the job starts and charged once the result is ready.
 - Uploads are free.
 
