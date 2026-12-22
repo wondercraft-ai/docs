@@ -418,7 +418,7 @@
           "Videos"
         ],
         "summary": "List video models",
-        "description": "Lists the video models available through the API, with the modes, resolutions (and credits per\nsecond at each), durations and aspect ratios each one supports. Requires a valid `X-API-KEY` header.",
+        "description": "Lists the video models available through the API, with the modes, resolutions (and credits per\nsecond at each), durations and aspect ratios each one supports. On models with\n`bills_source_video_seconds`, video_to_video also charges `credits_per_second` for every second of\nthe source clip. Requires a valid `X-API-KEY` header.",
         "operationId": "list_video_models_video_models_get",
         "responses": {
           "200": {
@@ -1302,6 +1302,12 @@
             "type": "boolean",
             "title": "Output Duration Follows Source",
             "description": "In video_to_video mode the output is as long as the source clip, and `duration` is not sent"
+          },
+          "bills_source_video_seconds": {
+            "type": "boolean",
+            "title": "Bills Source Video Seconds",
+            "description": "In video_to_video mode `credits_per_second` is also charged for every second of the source clip, on top of every generated second",
+            "default": false
           }
         },
         "type": "object",
