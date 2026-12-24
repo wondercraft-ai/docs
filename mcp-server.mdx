@@ -1,11 +1,11 @@
 ---
 title: "Connect AI assistants with the Wondercraft MCP server"
 sidebarTitle: "MCP server"
-description: "Connect Claude Code, Claude, ChatGPT, Gemini CLI, Cursor, n8n or any MCP client to Wondercraft to generate commercial AI video ads, multilingual L&D training videos, visuals, studio voiceovers, music and SFX."
-keywords: ["MCP", "Model Context Protocol", "Claude Code", "Claude", "ChatGPT", "Gemini CLI", "Cursor", "AI video ads", "L&D training video", "code-to-video"]
+description: "Connect Claude Code, Claude, ChatGPT, Gemini CLI, Grok Build (formerly Cursor), n8n or any MCP client to Wondercraft to generate commercial AI video ads, multilingual L&D training videos, visuals, studio voiceovers, music and SFX."
+keywords: ["MCP", "Model Context Protocol", "Claude Code", "Claude", "ChatGPT", "Gemini CLI", "Grok Build", "Cursor", "AI video ads", "L&D training video", "code-to-video"]
 ---
 
-The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Cursor, ChatGPT, Claude, n8n or any other MCP app. Your coding agent or assistant can then plan and generate video ads, L&D training videos, visuals, voiceovers, music and sound effects in your Wondercraft workspace, and open them in Studio for timeline editing. See [Capabilities](/capabilities) for the supported models.
+The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Grok Build (formerly Cursor), ChatGPT, Claude, n8n or any other MCP app. Your coding agent or assistant can then plan and generate video ads, L&D training videos, visuals, voiceovers, music and sound effects in your Wondercraft workspace, and open them in Studio for timeline editing. See [Capabilities](/capabilities) for the supported models.
 
 <Info>
   **Server URL:** `https://mcp.wondercraft.ai/mcp`
@@ -59,20 +59,30 @@ The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Curs
 
     Or leave out `--header`, then run `/mcp` inside Claude Code and sign in through the browser.
   </Tab>
-  <Tab title="OpenAI Responses API">
-    Add this MCP tool to the `tools` array in your Responses API request. Replace `YOUR_WONDERCRAFT_API_KEY` with your Wondercraft key from your application's secret store. Use your OpenAI API key to authenticate the Responses API request itself.
+  <Tab title="Grok Build (Cursor)">
+    Grok Build is the new name for Cursor. The setup is the same in the desktop app and the terminal.
 
-    ```json
-    {
-      "type": "mcp",
-      "server_label": "wondercraft",
-      "server_url": "https://mcp.wondercraft.ai/mcp",
-      "headers": { "X-API-KEY": "YOUR_WONDERCRAFT_API_KEY" },
-      "require_approval": "always"
-    }
-    ```
+    <Steps>
+      <Step title="Add the server">
+        Add this to `~/.cursor/mcp.json`, and replace `YOUR_API_KEY` with your Wondercraft key. If the file already lists other servers, add only the `wondercraft` part next to them:
 
-    Send the MCP credentials with each request. If the response includes an `mcp_approval_request`, review the tool call and answer it with an `mcp_approval_response`. See the [OpenAI Responses API MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+        ```json
+        {
+          "mcpServers": {
+            "wondercraft": {
+              "url": "https://mcp.wondercraft.ai/mcp",
+              "headers": { "X-API-KEY": "YOUR_API_KEY" }
+            }
+          }
+        }
+        ```
+      </Step>
+      <Step title="Restart and check">
+        Restart Grok Build. In the desktop app, Wondercraft appears under **Customize → MCPs**. In the terminal, run `grok mcp doctor wondercraft`.
+      </Step>
+    </Steps>
+
+    If you use a project's `.cursor/mcp.json` instead, add that file to `.gitignore` so your key isn't committed.
   </Tab>
   <Tab title="Other apps">
     The server uses MCP's Streamable HTTP transport. Send your key in an `X-API-KEY` header or as `Authorization: Bearer YOUR_API_KEY`, or let the app sign in with OAuth. For an app that only runs local (stdio) servers, use `mcp-remote`:
@@ -89,6 +99,21 @@ The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Curs
     }
     ```
   </Tab>
+  <Tab title="OpenAI Responses API">
+    Add this MCP tool to the `tools` array in your Responses API request. Replace `YOUR_WONDERCRAFT_API_KEY` with your Wondercraft key from your application's secret store. Use your OpenAI API key to authenticate the Responses API request itself.
+
+    ```json
+    {
+      "type": "mcp",
+      "server_label": "wondercraft",
+      "server_url": "https://mcp.wondercraft.ai/mcp",
+      "headers": { "X-API-KEY": "YOUR_WONDERCRAFT_API_KEY" },
+      "require_approval": "always"
+    }
+    ```
+
+    Send the MCP credentials with each request. If the response includes an `mcp_approval_request`, review the tool call and answer it with an `mcp_approval_response`. See the [OpenAI Responses API MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+  </Tab>
 </Tabs>
 
 ## Workflow cookbooks
@@ -97,7 +122,7 @@ Ready-to-paste prompts for marketing, agency, and L&D teams:
 
 <CardGroup cols={2}>
   <Card title="Marketing video ads with MCP" icon="bullhorn" href="/mcp-marketing-video-ads">
-    Turn a product photo and brief into 3 vertical 9:16 paid-social hook variants, ElevenLabs/Gemini voiceovers, music, and SFX from Claude, ChatGPT, Cursor, or n8n.
+    Turn a product photo and brief into 3 vertical 9:16 paid-social hook variants, ElevenLabs/Gemini voiceovers, music, and SFX from Claude, ChatGPT, Grok Build, or n8n.
   </Card>
   <Card title="Multilingual L&D & onboarding videos" icon="graduation-cap" href="/mcp-ld-training-videos">
     Convert SOPs, compliance policies, and onboarding docs into localized voiceovers, two-host Q&A explainers, and training visuals ready for Studio review.
@@ -134,7 +159,7 @@ Read our README and latest release notes. Before generating any media, write a 3
 ## How Wondercraft MCP and Studio work together
 
 - **Assets first, full timeline editing in Studio.** Each MCP tool call returns downloadable assets (images, video clips, voiceovers, music, SFX) and saves them directly to your Wondercraft workspace. When your team needs frame-accurate assembly, captions, Brand Kit styling, or stakeholder review, open your workspace in [Wondercraft Studio](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs) and edit on the full timeline.
-- **You approve what you pay for.** Before anything that uses credits, the assistant tells you what it will make and the exact credit cost, and waits for your yes. To stop being asked, say "approve all": this applies to your API key in every chat until you say "ask me before spending again".
+- **You approve what you pay for.** Before anything that uses credits, the assistant tells you what it will make and the estimated credit cost, and waits for your yes. To stop being asked, say "approve all". If you signed in through the browser, this covers only that app, for 24 hours. If you put your key in a config file, it covers every app that uses that key. To see prices again, say "ask me before spending again".
 - **Jobs take time.** Creating something returns a job ID straight away. The assistant polls the job until it is ready. Images take seconds; audio and video take a few minutes.
 - **Download links expire after 24 hours.** Ask the assistant to check the job again for a fresh link.
 - **Using your own images and videos.** Attach the file or ask for an upload link, and the assistant creates a one-time upload link via `create_upload_link`: open it, choose the file, and tell the assistant when it is done. Images can be PNG, JPEG, or WebP up to 20 MB; videos MP4 or MOV up to 100 MB and 60 seconds. Each link takes one file and works for 30 minutes. You can also pass a public `https://` link instead.

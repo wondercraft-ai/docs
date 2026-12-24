@@ -1,8 +1,8 @@
 ---
 title: "Cookbook: Marketing video ads with MCP"
 sidebarTitle: "Cookbook: Marketing video ads"
-description: "Generate multi-variant 9:16 paid-social video ad clips, ElevenLabs or Gemini voiceovers, music, and sound effects directly from Claude Code, Gemini CLI, Cursor (Grok Build), Claude, ChatGPT, or n8n using the Wondercraft MCP server."
-keywords: ["AI video ads", "MCP", "paid social ads", "creative testing", "Claude", "ChatGPT", "Cursor", "n8n", "Seedance 2.5", "Kling 4.0", "MiniMax Hailuo 3", "Gemini Omni Flash", "Nano Banana 3", "ElevenLabs"]
+description: "Generate multi-variant 9:16 paid-social video ad clips, ElevenLabs or Gemini voiceovers, music, and sound effects directly from Claude Code, Gemini CLI, Grok Build (formerly Cursor), Claude, ChatGPT, or n8n using the Wondercraft MCP server."
+keywords: ["AI video ads", "MCP", "paid social ads", "creative testing", "Claude", "ChatGPT", "Grok Build", "Cursor", "n8n", "Seedance 2.5", "Kling 4.0", "MiniMax Hailuo 3", "Gemini Omni Flash", "Nano Banana 3", "ElevenLabs"]
 ---
 
 Performance marketing teams and paid-social agencies test dozens of creative hooks every week. They often switch tools for each image, video clip and voiceover.
@@ -10,7 +10,7 @@ Performance marketing teams and paid-social agencies test dozens of creative hoo
 With the [Wondercraft MCP server](/mcp-server), your assistant orchestrates the entire asset pack in a single thread (using **Seedance 2.5**, **Kling 4.0**, **MiniMax Hailuo 3**, **Google Gemini Omni Flash**, **Nano Banana 3**, **Gemini 3.8 Flash TTS**, **Lyria 3.5**, and **ElevenLabs V4** voices/music/SFX), shows estimated credit costs when price confirmation is on, and saves every clip and audio track to your Wondercraft workspace for final timeline assembly, captions, and Brand Kit polish.
 
 <Info>
-  **Prerequisites:** Connect `https://mcp.wondercraft.ai/mcp` in Claude Code, Gemini CLI, Cursor (Grok Build), Claude, ChatGPT, or n8n. Need an API key? [Open Wondercraft Studio →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
+  **Prerequisites:** Connect `https://mcp.wondercraft.ai/mcp` in Claude Code, Gemini CLI, Grok Build (formerly Cursor), Claude, ChatGPT, or n8n. Need an API key? [Open Wondercraft Studio →](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs)
 </Info>
 
 ## Workflow: 1 product photo → 3 paid-social ad hook variants
@@ -24,7 +24,7 @@ In one conversation, your agent will:
 5. **Record 3 matching ad voiceovers** (`create_podcast_from_script` with **ElevenLabs V4** or **Gemini 3.8 Flash TTS**) plus a custom 15-second music bed (**Google Lyria 3.5** or **ElevenLabs**) and transition SFX (`generate_sound_effect`).
 6. **Assemble and brand in Studio:** Open your saved assets in [Wondercraft Studio](https://www.wondercraft.ai/studio?utm_source=docs&utm_medium=mcp_guide&utm_campaign=exp05_mcp_docs&ref=exp05_mcp_docs) to snap clips onto the timeline, apply your Brand Kit, add captions, and export.
 
-## Copy-paste prompt (Claude Code, Gemini CLI, Cursor, Claude, or ChatGPT)
+## Copy-paste prompt (Claude Code, Gemini CLI, Grok Build, Claude, or ChatGPT)
 
 Paste this prompt after connecting Wondercraft MCP and replace the bracketed details with your campaign brief:
 
