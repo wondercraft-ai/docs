@@ -59,12 +59,12 @@ The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Grok
 
     Or leave out `--header`, then run `/mcp` inside Claude Code and sign in through the browser.
   </Tab>
-  <Tab title="Grok Build">
+  <Tab title="Grok Build (Cursor)">
     Grok Build is the new name for Cursor. The setup is the same in the desktop app and the terminal.
 
     <Steps>
       <Step title="Add the server">
-        Add this to `~/.cursor/mcp.json`, and replace `YOUR_API_KEY` with your Wondercraft key:
+        Add this to `~/.cursor/mcp.json`, and replace `YOUR_API_KEY` with your Wondercraft key. If the file already lists other servers, add only the `wondercraft` part next to them:
 
         ```json
         {
@@ -82,7 +82,7 @@ The Wondercraft MCP server connects Wondercraft to Claude Code, Gemini CLI, Grok
       </Step>
     </Steps>
 
-    If you use a project's `.cursor/mcp.json` instead, keep your key out of git.
+    If you use a project's `.cursor/mcp.json` instead, add that file to `.gitignore` so your key isn't committed.
   </Tab>
   <Tab title="Other apps">
     The server uses MCP's Streamable HTTP transport. Send your key in an `X-API-KEY` header or as `Authorization: Bearer YOUR_API_KEY`, or let the app sign in with OAuth. For an app that only runs local (stdio) servers, use `mcp-remote`:
