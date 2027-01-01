@@ -1,0 +1,143 @@
+---
+title: "Put a video in your LMS"
+sidebarTitle: "Export a course for your LMS"
+description: "Turn a finished Studio video into a SCORM 1.2 course, upload it to your LMS and see who completed it."
+keywords: ["SCORM", "SCORM 1.2", "LMS", "Moodle", "SCORM Cloud", "course", "training video", "completion"]
+---
+
+Studio can export a video as a SCORM 1.2 course: one ZIP file that you upload to your LMS. Learners watch the video in a player with your logo. They can stop and carry on later, and your LMS records who completed it.
+
+You need a Pro, Business or Enterprise plan. The export uses no credits.
+
+## Export the course
+
+<Steps>
+  <Step title="Open Export">
+    Open your project in Studio and click **Export**. Under **Format**, choose **SCORM**. It's listed when your project has video in it. If your project has several variants, pick the one you want.
+  </Step>
+  <Step title="Check the title">
+    Studio suggests a title from your script. Type your own, or click **Suggest another**.
+  </Step>
+  <Step title="Choose how much learners must watch">
+    **Completed after watching** starts at 90%. You can set it from 50% to 100%.
+  </Step>
+  <Step title="Choose the player look">
+    The first look shows the logo and main color of your brand kit, under its name. If you have several, Studio starts with your newest brand kit that has a logo, and **Change brand kit** lets you pick another. **No brand kit** is plain, with no logo.
+  </Step>
+  <Step title="Export and download">
+    Click **Export**. Studio makes a new 1080p video and packs it. A long video takes a while, often several times its own length. You can keep working in the project while it does. When your course is ready, click **Download**.
+
+    If you close the project too early, open it again in the same browser and the export carries on. Studio keeps the course there for 14 days, under **Downloads** (the bell at the top).
+  </Step>
+</Steps>
+
+<Frame caption="The export settings for a course">
+  <img src="/images/lms/export-panel.png" alt="Studio's Export panel with SCORM chosen: course title, completed after watching 90%, and two player looks" width="420" />
+</Frame>
+
+<Tip>
+  Changed the video afterwards? Export it again and replace the file in your LMS. A course doesn't update by itself.
+</Tip>
+
+## Upload it to your LMS
+
+Upload the ZIP file exactly as you downloaded it. **Don't unzip it.** If your LMS asks for the type, choose **SCORM 1.2**.
+
+We've tested courses in Moodle and SCORM Cloud. To try your LMS before you make your own course, use our [sample course](https://www.wondercraft.ai/downloads/invoice-4471.zip) (ZIP, 58 MB). If you use another LMS that accepts SCORM 1.2, try one course yourself before you assign it to anyone.
+
+<Tabs>
+  <Tab title="Moodle">
+    These are the names in Moodle 4.5. Yours may differ a little.
+
+    <Steps>
+      <Step title="Add the activity">
+        In your Moodle course, turn on **Edit mode**. Click **Add an activity or resource**, then **SCORM package**.
+      </Step>
+      <Step title="Add the file">
+        Enter a name and drop the ZIP file under **Package file**. The largest file your site allows is shown there.
+      </Step>
+      <Step title="Turn on completion">
+        Open **Completion conditions** and choose **Add requirements**. Make sure **Completed** is ticked. Moodle starts on **None**, and then it doesn't mark the activity as done for anyone.
+      </Step>
+      <Step title="Save">
+        Click **Save and return to course**.
+      </Step>
+    </Steps>
+
+    <Frame caption="Completion conditions in Moodle">
+      <img src="/images/lms/moodle-completion.png" alt="Moodle's Completion conditions with Add requirements chosen and Completed ticked" />
+    </Frame>
+
+    **To see who completed it,** open the course's **Reports**, then **Activity completion**. For one learner's status and time, open the activity, then **Reports**.
+  </Tab>
+  <Tab title="SCORM Cloud">
+    SCORM Cloud is a good place to try a course before it goes into your own LMS.
+
+    <Steps>
+      <Step title="Import the file">
+        Click **Add Content**, then **Import a SCORM, AICC, xAPI or cmi5 package**. Choose the ZIP file and click **Import Course**.
+      </Step>
+      <Step title="Try it">
+        Click **Launch** and watch some of the video. Close it, then launch it again: the player offers to resume.
+      </Step>
+      <Step title="Check the result">
+        The course page shows **Completion**: incomplete, then complete once you've watched enough.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## What counts as completed
+
+The player counts the seconds a learner has really watched.
+
+- **Skipping ahead doesn't count.** Someone who jumps to the end sees "You skipped part of this" and a button to watch the part they missed.
+- **Watching a part twice counts once.** Watching at a faster speed counts in full.
+- **Learners can stop and come back.** The player offers to resume where they left off and remembers what they've already watched.
+- **Completed stays completed.** Opening the course again doesn't undo it, unless your LMS is set to start a new attempt.
+
+When the LMS has saved the result, the player says "Saved as complete". The course sends no score, because there's no quiz in it.
+
+## Good to know
+
+<AccordionGroup>
+  <Accordion title="Captions and transcript">
+    They come from the voice script in your project, so a video without one has neither. An imported video that already has its own voice-over is an example. Learners turn captions on in the player.
+
+    Words you cut or mute in Studio are left out of both. If your video has more than one voice, learners see "Speaker 1" and "Speaker 2", not the names of your voices.
+  </Accordion>
+  <Accordion title="Logo, color and font">
+    The player uses the logo and the first solid color in your brand kit. If you have several brand kits, it takes the one chosen in the Export panel. The color can be adjusted a little so it stays easy to see.
+
+    The player's own text uses its own font. Text inside your video keeps the font you chose.
+  </Accordion>
+  <Accordion title="File size and length">
+    Expect about 39 MB for each minute of video. Studio tells you the size before you export and warns you above 500 MB, which is about 12 minutes. Videos over about 50 minutes are too big for one course, so split them into parts.
+  </Accordion>
+  <Accordion title="What isn't possible yet">
+    SCORM 2004, xAPI and cmi5 files, quizzes, and several videos in one course. If you need one of these, write to [support@wondercraft.ai](mailto:support@wondercraft.ai) and tell us which LMS you use.
+  </Accordion>
+</AccordionGroup>
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="The LMS doesn't accept the file">
+    - Upload the original ZIP from Studio. A file that was unzipped and zipped again often fails, because the course is then one folder too deep.
+    - Check that the type is set to SCORM 1.2.
+    - Check your LMS's upload limit. If the file is too big, split the video and export each part.
+  </Accordion>
+  <Accordion title="Someone watched it, but the LMS says incomplete">
+    - They may have skipped a part. When they open the course again, the player offers to play what they missed.
+    - They may have closed the window too soon. Ask them to wait for "Saved as complete".
+    - Your LMS may be waiting for something else, such as a score. Set it to use the SCORM status **Completed**.
+  </Accordion>
+  <Accordion title="It says &quot;Preview: progress isn't saved here&quot;">
+    The course is open outside an LMS, for example straight from your computer. The video plays, but there's nowhere to save progress. Upload the ZIP to your LMS or to SCORM Cloud to test it.
+  </Accordion>
+  <Accordion title="It says &quot;Not saved yet&quot;">
+    The learner has finished, but the LMS hasn't confirmed it. Ask them to keep the page open and click **Try again now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@wondercraft.ai](mailto:support@wondercraft.ai) with the name of your LMS and what you see on the screen.
