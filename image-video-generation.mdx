@@ -8,31 +8,37 @@ This guide shows how to use Python to generate images and videos, optionally fro
 Every generation follows the same steps:
 
 1. Optionally upload reference images or videos. Each upload returns an ID.
-2. Start a job with `POST /image` or `POST /video`. The response contains a `job_id` and the credits the job will cost.
-3. Poll `GET /image/{job_id}` or `GET /video/{job_id}` until the job has succeeded, then download the result.
+2. Start a job with `POST /image` or `POST /video`. Save the `job_id` privately. The `estimated_credits` field is an estimate, not a spending limit.
+3. Poll `GET /image/{job_id}` or `GET /video/{job_id}` until the job succeeds or fails. Download the result on success.
+
+**Already started a clip?** [Find the original job](#find-a-video-job) instead of starting another one. Each new job can spend credits.
 
 ## Prerequisites
 
 * Python 3.6+
 * `requests` library (`pip install requests`)
-* An API key, passed in the `X-API-KEY` header. See [Authentication](/api-reference/introduction#authentication) for how to create one.
+* An API key, passed in the `X-API-KEY` header. See [Authentication](/api-reference/introduction#authentication) for how to create one. Use your secret manager to set the `WONDERCRAFT_API_KEY` environment variable.
 
 ```python
+import os
 import time
 import requests
 
 API_BASE_URL = "https://api.wondercraft.ai/v1"
-HEADERS = {"X-API-KEY": "YOUR_API_KEY"}
+HEADERS = {"X-API-KEY": os.environ["WONDERCRAFT_API_KEY"]}
 
 
 def wait_for(job_path):
-    """Poll a job every 5 seconds until it succeeds or fails."""
-    while True:
-        job = requests.get(f"{API_BASE_URL}{job_path}", headers=HEADERS).json()
+    """Check one existing job up to 60 times without starting another."""
+    for _ in range(60):
+        response = requests.get(f"{API_BASE_URL}{job_path}", headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        job = response.json()
         if job["status"] in ("succeeded", "failed"):
             return job
         print(f"Status: {job['status']}")
         time.sleep(5)
+    raise TimeoutError("Still waiting. Check the same job ID later.")
 ```
 
 ## Choosing a model
@@ -66,12 +72,12 @@ response = requests.post(f"{API_BASE_URL}/image", headers=HEADERS, json={
 })
 response.raise_for_status()
 job = response.json()
-print(f"Job {job['job_id']} will cost {job['estimated_credits']} credits")
+print(f"Estimate: {job['estimated_credits']} credits")
 
 result = wait_for(f"/image/{job['job_id']}")
 if result["status"] == "succeeded":
     image = result["images"][0]
-    print(image["url"])  # valid for 24 hours; poll the job again for a fresh link
+    image_url = image["url"]  # Keep private. Poll the same job for a fresh link.
 else:
     print(f"Generation failed: {result['error']}")
 ```
@@ -140,8 +146,11 @@ response = requests.post(f"{API_BASE_URL}/video", headers=HEADERS, json={
 response.raise_for_status()
 job = response.json()
 
-result = wait_for(f"/video/{job['job_id']}")
-print(result["url"] if result["status"] == "succeeded" else result["error"])
+# Save this ID privately before polling so you can resume after a timeout.
+job_id = job["job_id"]
+result = wait_for(f"/video/{job_id}")
+video_url = result.get("url")  # Keep private. Don't log the link.
+print("Video ready" if video_url else "No file. Check the original job.")
 ```
 
 ### Animating an image
@@ -195,18 +204,28 @@ response = requests.post(f"{API_BASE_URL}/video", headers=HEADERS, json={
 ## Credits
 
 - Images are charged per generated image, at the price for the chosen resolution (`credits_by_resolution`).
-- Videos are charged per second of generated video, at the price for the chosen resolution (`credits_per_second`). In `video_to_video` mode, models with `bills_source_video_seconds` also charge that price for every second of the source clip.
-- Every create request returns `estimated_credits`. Credits are checked before the job starts and charged once the result is ready.
-- Uploads are free.
+- For video, check `credits_per_second` for the model and resolution in `GET /video/models`. When a model bills for the finished length, a request for five seconds can cost slightly more or less than the estimate. For example, at 8 credits per second, a 5.034-second clip costs 40.272 credits instead of 40.
+- If `bills_source_video_seconds` is true, an edit also costs credits for the source clip. Reference clips can increase the price too. Check `reference_video_billing_factor` for your resolution.
+- Wondercraft checks credits before starting and charges for a successful result. Uploads and status checks use no credits.
+
+## Find a video job
+
+Use `GET /video/{job_id}` with the original ID and credential. Don't repeat `POST /video` or rerun a workflow that starts a clip. You could pay twice.
+
+- **Queued or processing:** wait and check the same ID again.
+- **Succeeded:** download the file from `url`. Anyone with this link can open it. It expires within 24 hours. Repeat the status check for a fresh link. If the link is still missing, contact support.
+- **Failed:** check `error` before deciding whether to pay for a new attempt.
+
+**No job ID after a timeout?** Check the Library in the original workspace. An empty Library doesn't mean the request failed. If you're unsure, contact support with the time, time zone and status code. Never send a key or download link.
 
 ## Error handling
 
 | Status | Meaning |
 | --- | --- |
 | 400 | The model, mode, resolution, duration or aspect ratio isn't supported, an upload or clip is the wrong type or length, or the prompt refers to inputs the request doesn't include. The `detail` says which. |
-| 401 / 403 | The API key is missing or invalid, or the workspace has no active paid plan. |
-| 402 | Not enough credits, or the model isn't available on your plan. |
-| 404 | An image, video or job doesn't exist, or wasn't created with your API key. |
+| 401 / 403 | Check the key, verified email and workspace access. See [Authentication](/api-reference/introduction#authentication). |
+| 402 | Not enough credits, or your plan doesn't include the API or model. |
+| 404 | The file or job is missing or inaccessible. For jobs, check the ID and use the original credential. A key created by another user may not find the job, even in the same workspace. |
 | 413 | The uploaded file is too large. |
 | 422 | The request body is invalid, for example it mixes inputs from different video modes. |
 
