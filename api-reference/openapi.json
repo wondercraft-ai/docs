@@ -418,7 +418,7 @@
           "Videos"
         ],
         "summary": "List video models",
-        "description": "Lists the video models available through the API, with the modes, resolutions (and credits per\nsecond at each), durations and aspect ratios each one supports. On models with\n`bills_source_video_seconds`, video_to_video also charges `credits_per_second` for every second of\nthe source clip. Requires a valid `X-API-KEY` header.",
+        "description": "Lists the video models available through the API, with the modes, resolutions (and credits per\nsecond at each), durations and aspect ratios each one supports. On models with\n`bills_source_video_seconds`, video_to_video also charges `credits_per_second` for every second of\nthe source clip. Where a resolution has a `reference_video_billing_factor`, reference videos can\nraise the price too. Requires a valid `X-API-KEY` header.",
         "operationId": "list_video_models_video_models_get",
         "responses": {
           "200": {
@@ -492,8 +492,30 @@
           "Videos"
         ],
         "summary": "Generate a video",
-        "description": "Starts a background job that generates a video. The mode follows from the inputs you send:\nnothing extra for text-to-video, `start_frame_image_id` for image-to-video (plus\n`end_frame_image_id` for first/last frame), `reference_image_ids` and/or `reference_video_ids`\nfor references, or `source_video_id` to edit a video. The response contains a `job_id` to poll\nwith `GET /video/{job_id}`, and the credits the job is expected to cost.\nRequires a valid `X-API-KEY` header.\n\nThrows:\n- 400 if the model, mode, resolution, duration or aspect ratio is not supported, a clip is too\n  short or long, or the prompt references inputs the request does not carry\n- 402 if the workspace does not have enough credits, or the model is not available on its plan\n- 404 if an image or video does not exist or is not accessible\n- 422 if the request body is invalid, e.g. it mixes inputs from different modes",
+        "description": "Starts a background job that generates a video. The mode follows from the inputs you send:\nnothing extra for text-to-video, `start_frame_image_id` for image-to-video (plus\n`end_frame_image_id` for first/last frame), `reference_image_ids` and/or `reference_video_ids`\nfor references, or `source_video_id` to edit a video. The response contains a `job_id` to poll\nwith `GET /video/{job_id}`, and the credits the job is expected to cost.\nRequires a valid `X-API-KEY` header.\n\nTo repeat a request safely, for example after a timeout, send an `Idempotency-Key` header with a\nvalue of your own, such as an order or row number. A second request with the same key starts and\ncharges nothing: it returns the first job, with the header `Idempotent-Replayed: true`. This also\nholds when the first job failed, so use a new key to try again. Keys belong to the user and\nworkspace of the API key. Once you have the job ID, use that. Don't repeat a request months later\nwith an old key.\n\nThrows:\n- 400 if the model, mode, resolution, duration or aspect ratio is not supported, a clip is too\n  short or long, or the prompt references inputs the request does not carry\n- 402 if the workspace does not have enough credits, or the model is not available on its plan\n- 404 if an image or video does not exist or is not accessible\n- 422 if the request body is invalid, e.g. it mixes inputs from different modes, or if the\n  `Idempotency-Key` was already used with another model, mode, prompt or setting. Files are not\n  compared, because each upload gets a new ID",
         "operationId": "generate_video_video_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your own ID for this video. Repeating a request with the same key returns the first job.",
+              "title": "Idempotency-Key"
+            },
+            "description": "Your own ID for this video. Repeating a request with the same key returns the first job."
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -597,6 +619,33 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VerifyResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/credits": {
+      "get": {
+        "tags": [
+          "Other"
+        ],
+        "summary": "Get remaining credits",
+        "description": "Returns the credits you can still spend with this API key, in the workspace the key belongs to.\nJobs that are still running may not be taken off yet.\nCalling this endpoint is free.",
+        "operationId": "get_remaining_credits_credits_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditsResponse"
                 }
               }
             }
@@ -1341,6 +1390,18 @@
             "type": "number",
             "title": "Credits Per Second",
             "description": "Credits charged per generated second at this tier"
+          },
+          "reference_video_billing_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Video Billing Factor",
+            "description": "How `reference_video_ids` add to the price at this tier. When set, `credits_per_second` is charged for whichever is longer: the generated seconds, or this factor times (generated seconds + total seconds of reference video), with each reference rounded up to the next 0.1 second. Null when reference videos add nothing to the price"
           }
         },
         "type": "object",
@@ -1693,6 +1754,23 @@
               }
             ],
             "description": "An optional spec for adding background music to the generated script. Note that if the chosenmusic track is longer than the duration of the generated script, it will be cut off."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "eleven_v3",
+                  "eleven_v4",
+                  "eleven_v4_turbo"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "The voice model for the whole script. Omit it to render each voice with the provider it belongs to. `eleven_v3`, `eleven_v4` and `eleven_v4_turbo` render every segment on that ElevenLabs model, including voices from other providers. Audio tags such as `[whispers]` can be written in the text. The price per minute is the same."
           }
         },
         "additionalProperties": false,
@@ -2165,6 +2243,25 @@
         "example": {
           "email": "example@example.com",
           "status": "ok"
+        }
+      },
+      "CreditsResponse": {
+        "properties": {
+          "remaining_credits": {
+            "type": "number",
+            "minimum": 0,
+            "title": "Remaining Credits",
+            "description": "Credits you can still spend with this API key in the current billing period"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "remaining_credits"
+        ],
+        "title": "CreditsResponse",
+        "example": {
+          "remaining_credits": 940.5
         }
       },
       "VideoJobStatusResponse": {

@@ -16,7 +16,7 @@ For any details about the API, please refer to the [API Reference](/api-referenc
 ## Using your own script
 
 If you would prefer to provide your own script, you can use the `/podcast/scripted` endpoint instead. The payload for that request
-looks slightly different. You will provide script segemnts, where each segment contains the text and the voice id for the
+looks slightly different. You will provide script segments, where each segment contains the text and the voice id for the
 speaker.
 
 ```python
@@ -40,6 +40,8 @@ script_payload = {
 
 response = requests.post(API_BASE_URL + "/podcast/scripted", json=script_payload, headers=headers)
 ```
+
+To read the whole script with one ElevenLabs model, add `"model"` with `eleven_v3`, `eleven_v4` or `eleven_v4_turbo`. It works with one voice or several, and the price per minute stays the same. Without it, each voice uses its own provider.
 
 Voice IDs can be copied from the Wondercraft platform:
 

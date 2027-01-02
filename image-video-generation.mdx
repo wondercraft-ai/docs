@@ -207,16 +207,58 @@ response = requests.post(f"{API_BASE_URL}/video", headers=HEADERS, json={
 - For video, check `credits_per_second` for the model and resolution in `GET /video/models`. When a model bills for the finished length, a request for five seconds can cost slightly more or less than the estimate. For example, at 8 credits per second, a 5.034-second clip costs 40.272 credits instead of 40.
 - If `bills_source_video_seconds` is true, an edit also costs credits for the source clip. Reference clips can increase the price too. Check `reference_video_billing_factor` for your resolution.
 - Wondercraft checks credits before starting and charges for a successful result. Uploads and status checks use no credits.
+- To see what you have left, call [`GET /credits`](/api-reference/endpoint/get_credits). Clips that are still being made may not be taken off yet.
+
+## Retry without paying twice
+
+If a request times out or ends in a server error, you can't tell whether the clip was started. Send an `Idempotency-Key` header with every `POST /video`, and you can repeat the request safely. If the clip was already started, you get the same job back and pay nothing extra. If the first request never arrived, the clip starts now.
+
+```python
+def start_video(key, body):
+    """Start one clip. Repeats only with the same key, so it can't start a second one."""
+    for attempt in range(3):
+        try:
+            response = requests.post(
+                f"{API_BASE_URL}/video",
+                headers={**HEADERS, "Idempotency-Key": key},
+                json=body,
+                timeout=60,
+            )
+        except (requests.ConnectionError, requests.Timeout):
+            time.sleep(5)
+            continue
+        response.raise_for_status()
+        return response.json()
+    raise TimeoutError("No answer. Run this again later with the same key.")
+
+
+job = start_video("spring-sale-clip-1", {
+    "model_id": "minimax-h3",
+    "prompt": "A grey French bulldog swimming through ukiyo-e waves",
+    "resolution": "480p",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+})
+```
+
+If the script stops with a server error, run it again with the same key.
+
+- **Choose the key yourself**, up to 255 characters, and save it before you send the request. An order number or a row number works well. Don't create a random key for each attempt, because every new key starts a new clip.
+- **Use a new key for each clip you want.** That includes another take of the same prompt, and a new attempt after a job has failed.
+- **Use a new key when you change the picture or video.** Files aren't compared, so the old key would return the clip made from the old file. If you change the model, the prompt or a setting but keep the key, you get a 422 and nothing starts.
+- **Keep using an API key from the same user and workspace.** With someone else's API key, the same `Idempotency-Key` starts a new clip.
+
+A repeated request is answered with the header `Idempotent-Replayed: true`. Once you have the job ID, use that. Don't repeat a request months later with an old key. This works for videos only, not for images, music or sound effects.
 
 ## Find a video job
 
-Use `GET /video/{job_id}` with the original ID and credential. Don't repeat `POST /video` or rerun a workflow that starts a clip. You could pay twice.
+Use `GET /video/{job_id}` with the original ID and credential. Don't repeat `POST /video` or rerun a workflow that starts a clip, unless it sends the [same `Idempotency-Key`](#retry-without-paying-twice) as the first time. You could pay twice.
 
-- **Queued or processing:** wait and check the same ID again.
+- **Queued or processing:** wait and check the same ID again. If a job is still `queued` after an hour, contact support with its ID. A new key could start a second clip.
 - **Succeeded:** download the file from `url`. Anyone with this link can open it. It expires within 24 hours. Repeat the status check for a fresh link. If the link is still missing, contact support.
 - **Failed:** check `error` before deciding whether to pay for a new attempt.
 
-**No job ID after a timeout?** Check the Library in the original workspace. An empty Library doesn't mean the request failed. If you're unsure, contact support with the time, time zone and status code. Never send a key or download link.
+**No job ID after a timeout?** If you sent an `Idempotency-Key`, repeat the same request with the same key. You get the job back, or the clip starts now if the first request never arrived. If you didn't, check the Library in the original workspace. An empty Library doesn't mean the request failed. If you're unsure, contact support with the time, time zone and status code. Never send a key or download link.
 
 ## Error handling
 
@@ -227,6 +269,6 @@ Use `GET /video/{job_id}` with the original ID and credential. Don't repeat `POS
 | 402 | Not enough credits, or your plan doesn't include the API or model. |
 | 404 | The file or job is missing or inaccessible. For jobs, check the ID and use the original credential. A key created by another user may not find the job, even in the same workspace. |
 | 413 | The uploaded file is too large. |
-| 422 | The request body is invalid, for example it mixes inputs from different video modes. |
+| 422 | The request body is invalid, for example it mixes inputs from different video modes, or the `Idempotency-Key` was already used for a different video. |
 
 Image and video jobs don't return a 429 when you start many at once: they queue and start as capacity frees up. A job that fails returns `status: "failed"` with a readable `error`, and isn't charged.
