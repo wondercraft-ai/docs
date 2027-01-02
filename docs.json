@@ -89,6 +89,12 @@
               "api-reference/endpoint/search_music",
               "api-reference/endpoint/list_music_filters"
             ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "api-reference/endpoint/get_credits"
+            ]
           }
         ]
       }
