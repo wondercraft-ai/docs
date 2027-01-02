@@ -246,13 +246,13 @@ job = start_video("spring-sale-clip-1", {
 - **Use a new key when you change the picture or video.** Files aren't compared, so the old key would return the clip made from the old file. If you change the model, the prompt or a setting but keep the key, you get a 422 and nothing starts.
 - **Keep using an API key from the same user and workspace.** With someone else's API key, the same `Idempotency-Key` starts a new clip.
 
-A repeated request is answered with the header `Idempotent-Replayed: true`. Keys don't expire. This works for videos only, not for images, music or sound effects.
+A repeated request is answered with the header `Idempotent-Replayed: true`. Once you have the job ID, use that. Don't repeat a request months later with an old key. This works for videos only, not for images, music or sound effects.
 
 ## Find a video job
 
 Use `GET /video/{job_id}` with the original ID and credential. Don't repeat `POST /video` or rerun a workflow that starts a clip, unless it sends the [same `Idempotency-Key`](#retry-without-paying-twice) as the first time. You could pay twice.
 
-- **Queued or processing:** wait and check the same ID again.
+- **Queued or processing:** wait and check the same ID again. If a job is still `queued` after an hour, contact support with its ID. A new key could start a second clip.
 - **Succeeded:** download the file from `url`. Anyone with this link can open it. It expires within 24 hours. Repeat the status check for a fresh link. If the link is still missing, contact support.
 - **Failed:** check `error` before deciding whether to pay for a new attempt.
 
