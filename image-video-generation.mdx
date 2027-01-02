@@ -241,6 +241,8 @@ job = start_video("spring-sale-clip-1", {
 })
 ```
 
+If the script stops with a server error, run it again with the same key.
+
 - **Choose the key yourself**, up to 255 characters, and save it before you send the request. An order number or a row number works well. Don't create a random key for each attempt, because every new key starts a new clip.
 - **Use a new key for each clip you want.** That includes another take of the same prompt, and a new attempt after a job has failed.
 - **Use a new key when you change the picture or video.** Files aren't compared, so the old key would return the clip made from the old file. If you change the model, the prompt or a setting but keep the key, you get a 422 and nothing starts.
