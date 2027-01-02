@@ -10,12 +10,13 @@ Otherwise, just head to the [Quickstart](/quickstart) page to get started.
 
 ## Authentication
 
-To use the API, you'll need to get yourself an API key, which you can do by logging into Wondercraft or creating an account if you don't already have one.
-Please note, you'll need to be on a paid plan to access the API.
+Use a workspace with API access, such as one on Creator, Pro or Enterprise. Free and Starter don't include the API. If a payment is overdue or the workspace is fully archived, check your subscription before you connect. For older plans, check with support.
 
-You can create a new key by navigating to the workspace selector (on the top left of the platform) > Workspace Settings > API keys. There, you will be able to create a new key which you can use to authenticate your requests.
+1. Verify your email. In Studio, select the workspace you'll use, then open **Workspace Settings > API keys**.
+2. Choose **Generate new key**, name it for the integration, copy it and select **Create API key**. If you can't create a key, ask your admin to check your permissions and whether the workspace allows API access.
+3. For an integration, paste the key only into its credential field. For your own server, load it from a secret store and send it in the `X-API-KEY` header. Keep it out of code, chat and logs.
 
-The API key should be passed in the header of your requests as `X-API-KEY`.
+You can check the connection with `GET /video/models` without spending Wondercraft credits.
 
 ## Base URL
 
